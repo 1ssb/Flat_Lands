@@ -6,14 +6,32 @@ Complete a bird’s-eye-view floormap from an observed floor map and an unobserv
 
 Provide two binary `256 × 256` NumPy `.npy` arrays. `observed.npy` marks observed floor; `unknown.npy` marks unobserved cells. The masks must be disjoint. The output is a binary `.npy` array of shape `[K, 256, 256]`. Observed labels are retained. The hard-merged result is thresholded at `>= 0.5`, following the retained evaluator.
 
-From the project root, with dependencies and a compatible local safetensors file available:
+## Weights and running inference
+
+The planned [model repository](https://huggingface.co/Rudra1ssb/FlatLands) contains a model card and download links once the weights are published. With the dependencies already available, download the U-Net export from the project root after publication:
 
 ```sh
-python inference/infer.py --model fm_xattn --weights fm_xattn.safetensors \
+curl -fL -o unet.safetensors https://huggingface.co/Rudra1ssb/FlatLands/resolve/main/unet.safetensors
+```
+
+Run inference with prepared maps:
+
+```sh
+python inference/infer.py --model unet --weights unet.safetensors \
   --observed observed.npy --unknown unknown.npy --output completion.npy
 ```
 
-`--model` accepts `unet`, `pconv_unet`, `diffusion`, `flow_matching` or `fm_xattn`. Deterministic models return one completion. Generators default to four samples; `--samples`, `--steps`, `--seed`, `--guidance-scale` and `--device` control inference.
+To use another export, download it from the model repository and match the filename to `--model`:
+
+| Model argument | File |
+| --- | --- |
+| `unet` | `unet.safetensors` |
+| `pconv_unet` | `pconv_unet.safetensors` |
+| `diffusion` | `diffusion.safetensors` |
+| `flow_matching` | `fm.safetensors` |
+| `fm_xattn` | `fm_xattn.safetensors` |
+
+Deterministic models return one completion. Generators default to four samples; `--samples`, `--steps`, `--seed`, `--guidance-scale` and `--device` control inference. The [project page](https://1ssb.github.io/Flat_Lands/) links the dataset, code and models.
 
 ## Dependencies
 
