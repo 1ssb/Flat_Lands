@@ -285,6 +285,7 @@
       .authors {
         display: flex;
         flex-wrap: wrap;
+        align-items: baseline;
         gap: 0.35rem 1.4rem;
         margin: 1.75rem 0 0;
         padding: 0;
@@ -1057,6 +1058,11 @@
         margin-top: 1rem;
       }
 
+      .note .button.github {
+        margin-top: 0.6rem;
+        border-color: var(--line);
+      }
+
       .note p {
         margin-top: 0.6rem;
         color: var(--muted);
@@ -1234,6 +1240,7 @@
       .kicker,.eyebrow {font-weight:750; text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; color:var(--accent)}
       .stats {border-color:var(--line)}
       .planning-feature {display:grid; grid-template-columns:.85fr 1.15fr; margin-top:2.5rem; border-radius:16px; overflow:hidden; background:#19392c; color:#f5f6e9}
+      .planning-feature > * {min-width:0}
       .planning-copy {padding:clamp(1.6rem, 3vw, 3rem); display:flex; flex-direction:column; align-items:flex-start; justify-content:center}
       .planning-copy .eyebrow {color:#a7d7ae}
       .planning-number {font-family:Georgia,serif; font-size:clamp(4.5rem, 8vw, 7.5rem); line-height:1; letter-spacing:-.06em; margin:1.5rem 0 .5rem}
@@ -1280,6 +1287,12 @@
         .bar-chart li {font-size:.77rem}
         .reel-caption {align-items:flex-start}
         .paper-figure-heading {align-items:start; flex-direction:column}
+      }
+      @media (max-width:23rem) {
+        .bar-chart li, .chart-scale {grid-template-columns:minmax(0,1fr) 4.1rem}
+        .bar-chart li {row-gap:.35rem}
+        .bar-label {grid-column:1 / -1}
+        .chart-scale > span:first-child {display:none}
       }
       @media (prefers-reduced-motion: reduce) {
         .hero-reel-track {animation:none; transform:translateX(-12%)}
@@ -1364,14 +1377,6 @@
           <a class="button arxiv" href="https://arxiv.org/abs/2603.16016">
             <img src="docs/assets/readme/brands/arxiv.svg" alt="" width="24" height="24">
             <span>Read Paper</span>
-          </a>
-          <a class="button openreview" href="https://openreview.net/forum?id=pD4CdKsQoc">
-            <img class="or-icon" src="docs/assets/readme/brands/openreview.png" alt="" width="24" height="24">
-            <span>OpenReview</span>
-          </a>
-          <a class="button github" href="https://github.com/1ssb/Flat_Lands">
-            <img src="docs/assets/readme/brands/github.svg" alt="" width="24" height="24">
-            <span>GitHub</span>
           </a>
         </nav>
         <div class="reel-block">
@@ -2054,10 +2059,14 @@ unzip FlatLands_final_dataset.zip -d FlatLands</code></pre>
               <h3>Planned releases</h3>
               <p>
                 Model weights, construction code and additional benchmark
-                tooling are planned for release in the
-                <a href="https://github.com/1ssb/Flat_Lands">GitHub repository</a>,
-                alongside a public leaderboard. They are not available yet.
+                tooling are planned for release alongside a public leaderboard.
+                They are not available yet.
               </p>
+              <p>Code will be released here:</p>
+              <a class="button github" href="https://github.com/1ssb/Flat_Lands">
+                <img src="docs/assets/readme/brands/github.svg" alt="" width="24" height="24">
+                <span>GitHub</span>
+              </a>
             </div>
           </div>
         </div>
