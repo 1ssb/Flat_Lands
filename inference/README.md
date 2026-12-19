@@ -8,7 +8,7 @@ Provide two binary `256 × 256` NumPy `.npy` arrays. `observed.npy` marks observ
 
 ## Weights and running inference
 
-The planned [model repository](https://huggingface.co/Rudra1ssb/FlatLands) contains a model card and download links once the weights are published. With the dependencies already available, download the U-Net export from the project root after publication:
+The [model repository](https://huggingface.co/Rudra1ssb/FlatLands) contains a model card and download links. With the dependencies already available, download the U-Net export from the project root:
 
 ```sh
 curl -fL -o unet.safetensors https://huggingface.co/Rudra1ssb/FlatLands/resolve/main/unet.safetensors
