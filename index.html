@@ -1220,6 +1220,120 @@
           color: #000000;
         }
       }
+
+      /* FlatLands editorial redesign */
+      :root, :root[data-theme="day"] {
+        color-scheme: light; --bg:#f6f3eb; --surface:#fffefa; --sunken:#ece9df;
+        --ink:#172820; --muted:#536159; --line:#d3d8cd; --accent:#17654e;
+        --warm:#a14a25; --focus:#a74319; --radius:12px;
+      }
+      :root[data-theme="night"] {
+        color-scheme: dark; --bg:#111b18; --surface:#1b2923; --sunken:#202f28;
+        --ink:#eef3e9; --muted:#b5c3b7; --line:#3a4c40; --accent:#9bd9b0;
+        --warm:#f1af87; --focus:#f6bd83;
+      }
+      body {font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6}
+      .wrap {width:min(100% - 3rem, 76rem)}
+      .topbar {background:var(--bg)}
+      .topbar .wrap {min-height:4rem}
+      .brand {letter-spacing:-.04em; font-size:1.2rem}
+      .theme-button,.motion-button {font:inherit; cursor:pointer; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); padding:.48rem .8rem; white-space:nowrap; font-size:.84rem; font-weight:700}
+      .theme-button {flex:none}
+      .hero {background:#13241e; color:#f5f5e9; overflow:hidden}
+      .hero .wrap {padding-block:clamp(3rem, 6vw, 6rem) 2rem}
+      .hero h1 {font-family:Georgia, serif; font-weight:400; letter-spacing:-.065em; font-size:clamp(5rem, 12vw, 10rem)}
+      .hero-title {max-width:24ch; font-size:clamp(1.5rem, 2.6vw, 2.35rem); line-height:1.14; margin-top:1rem}
+      .hero .lede {max-width:56ch; margin-top:1.3rem}
+      .hero .authors {margin-top:1.4rem}
+      .hero .actions {margin-top:1.5rem}
+      .hero .button {border-radius:4px}
+      .reel-block {margin-top:3.5rem}
+      .hero-reel {height:clamp(280px, 42vw, 510px); overflow:hidden; display:grid; grid-template-rows:repeat(5,minmax(0,1fr)); gap:3px; background:#13241e; border-radius:8px}
+      .hero-reel-row {min-height:0; overflow:hidden}
+      .hero-reel-track {height:100%; display:flex; width:max-content; animation:reel-scroll 82s linear infinite}
+      .hero-reel-row.reverse .hero-reel-track {animation-direction:reverse; animation-duration:86s}
+      .hero-reel-track img {height:100%; width:auto; max-width:none; flex:none}
+      @keyframes reel-scroll {to {transform:translateX(-50%)}}
+      [data-motion="paused"] .hero-reel-track {animation-play-state:paused}
+      .reel-caption {display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-top:.75rem; color:#c4d1c5; font-size:.85rem}
+      .motion-button {background:transparent; color:#f5f5e9; border-color:#a0b6a6}
+      section {padding-block:clamp(4rem, 7vw, 7rem)}
+      h2 {font-family:Georgia, serif; font-weight:400; letter-spacing:-.045em; font-size:clamp(2.4rem, 4.3vw, 4.2rem); max-width:19ch}
+      .kicker,.eyebrow {font-weight:750; text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; color:var(--accent)}
+      .stats {border-color:var(--line)}
+      .planning-feature {display:grid; grid-template-columns:.85fr 1.15fr; margin-top:2.5rem; border-radius:16px; overflow:hidden; background:#19392c; color:#f5f6e9}
+      .planning-copy {padding:clamp(1.6rem, 3vw, 3rem); display:flex; flex-direction:column; align-items:flex-start; justify-content:center}
+      .planning-copy .eyebrow {color:#a7d7ae}
+      .planning-number {font-family:Georgia,serif; font-size:clamp(4.5rem, 8vw, 7.5rem); line-height:1; letter-spacing:-.06em; margin:1.5rem 0 .5rem}
+      .planning-number span {font-size:.48em; letter-spacing:-.02em}
+      .planning-copy h3 {font-size:1.4rem; max-width:20ch}
+      .planning-copy > p:not(.eyebrow):not(.planning-number) {color:#d5e3d4; margin-top:1rem; max-width:40ch}
+      .planning-copy a {color:#d2efbb; margin-top:1.4rem; font-weight:700}
+      .planning-chart {margin:0; padding:clamp(1.6rem, 3vw, 3rem); background:#e0e9d5; color:#1c3427; display:flex; flex-direction:column; justify-content:center}
+      .planning-chart figcaption {display:flex; flex-direction:column; gap:.35rem; margin:0 0 1.7rem; color:#324a39; font-size:.9rem}
+      .planning-chart figcaption strong {font-size:1.3rem; color:#1c3427}
+      .bar-chart {list-style:none; padding:0; margin:0; display:grid; gap:1.2rem}
+      .bar-chart li {display:grid; grid-template-columns:minmax(10rem, 1fr) minmax(5rem, 1.1fr) 4.5rem; align-items:center; gap:.75rem; font-size:.84rem; line-height:1.3}
+      .bar-track {height:.85rem; background:#bbcbb4; border-radius:999px; overflow:hidden}
+      .bar-track span {display:block; width:var(--value); height:100%; background:#648c6f; border-radius:inherit}
+      .highlight .bar-track span {background:#205a39}
+      .bar-chart strong {font-variant-numeric:tabular-nums; white-space:nowrap}
+      .chart-scale {display:grid; grid-template-columns:minmax(10rem, 1fr) minmax(5rem, 1.1fr) 4.5rem; gap:.75rem; margin-top:1.25rem; color:#486151; font-size:.75rem}
+      .scale-ticks {display:flex; justify-content:space-between}
+      .planning-note {max-width:80ch; margin-top:1.2rem; color:var(--muted); font-size:.93rem}
+      .paper-figure {margin:4.5rem 0 0; padding:clamp(1.2rem, 3vw, 2.25rem); background:var(--surface); border:1px solid var(--line); border-radius:16px}
+      .paper-figure-heading {display:flex; justify-content:space-between; align-items:end; gap:1rem; margin-bottom:1.5rem}
+      .paper-figure-heading h3 {font-family:Georgia,serif; font-weight:400; font-size:clamp(1.6rem,2.6vw,2.4rem); letter-spacing:-.035em}
+      .paper-figure-heading a {flex:none; font-size:.9rem; font-weight:700}
+      .paper-figure img {width:100%; background:#fff; border-radius:4px}
+      .paper-figure figcaption {max-width:80ch; color:var(--muted); font-size:.9rem; line-height:1.5}
+      .result-intro {margin-top:5rem}
+      .findings {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .finding {background:var(--surface)}
+      .panel,.packet,.maps {margin-top:1.5rem}
+      .steps .panel {margin-top:0}
+      .packet img,.maps img {border-radius:5px}
+      .tint {background:var(--sunken)}
+      .card,.note,.table-wrap,.code {border-radius:12px}
+      @media (max-width:48rem) {
+        .wrap {width:min(100% - 2rem,76rem)}
+        .topbar nav {min-width:0}
+        .topbar nav li:nth-child(4), .topbar nav li:nth-child(5) {display:none}
+        .theme-button span {display:none}
+        .hero .wrap {padding-top:3rem}
+        .hero h1 {font-size:clamp(4.2rem, 17vw, 6rem)}
+        .hero-reel {height:300px}
+        .planning-feature {grid-template-columns:1fr}
+        .findings {grid-template-columns:1fr}
+        .bar-chart li, .chart-scale {grid-template-columns:minmax(8.5rem,1fr) minmax(3.5rem,1fr) 4.1rem; gap:.45rem}
+        .bar-chart li {font-size:.77rem}
+        .reel-caption {align-items:flex-start}
+        .paper-figure-heading {align-items:start; flex-direction:column}
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-reel-track {animation:none; transform:translateX(-12%)}
+        .hero-reel-row.reverse .hero-reel-track {transform:translateX(-34%)}
+        [data-motion="running"] .hero-reel-track {animation:reel-scroll 82s linear infinite; transform:none}
+        [data-motion="running"] .hero-reel-row.reverse .hero-reel-track {animation-direction:reverse; animation-duration:86s}
+      }
+      @media print {.hero-reel,.reel-caption,.theme-button {display:none} .planning-feature {color:#000; background:#fff} }
+
+.planning-explainer {margin:2rem 0; padding:clamp(1.25rem,3vw,2.5rem); border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.planning-explainer h3 {margin-bottom:.5rem}.planning-explainer p {max-width:80ch;color:var(--muted)}
+.planning-explainer .plan-motion-button {font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--sunken);border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;margin:1rem 0}
+.planning-diagram {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.planning-diagram article {min-width:0}.planning-diagram h4 {margin:0 0 .5rem;color:var(--ink);font-size:.95rem}
+.planning-diagram svg {display:block;width:100%;height:auto;background:#edf2e7;border-radius:8px}
+.planning-diagram article p {margin-top:.5rem;font-size:.85rem;line-height:1.4}
+.planning-explainer figcaption {margin-top:1.2rem;color:var(--muted);font-size:.9rem}
+.planning-explainer .schematic-route {stroke-dasharray:256;stroke-dashoffset:0}
+.planning-explainer[data-plan-motion="running"] .schematic-route,.planning-explainer[data-plan-motion="explicit"] .schematic-route,.planning-explainer[data-plan-motion="paused"] .schematic-route {animation:planning-draw 4s ease-in-out infinite}
+.planning-explainer[data-plan-motion="paused"] .schematic-route {animation-play-state:paused}
+@keyframes planning-draw {0%,10%{stroke-dashoffset:256} 65%,100%{stroke-dashoffset:0}}
+@media(max-width:55rem){.planning-diagram {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:23rem){.planning-diagram {grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.planning-explainer[data-plan-motion="running"] .schematic-route {animation:none}}
+
     </style>
   </head>
   <body>
@@ -1236,14 +1350,15 @@
         </a>
         <nav aria-label="Page sections">
           <ul>
+            <li><a href="#results">Results</a></li>
             <li><a href="#task">Task</a></li>
             <li><a href="#dataset">Dataset</a></li>
             <li><a href="#benchmark">Benchmark</a></li>
-            <li><a href="#results">Results</a></li>
             <li><a href="#download">Download</a></li>
             <li><a href="#citation">Cite</a></li>
           </ul>
         </nav>
+        <button type="button" class="theme-button" data-theme-toggle aria-label="Switch to night theme">☾ <span>Night</span></button>
       </div>
     </div>
 
@@ -1289,14 +1404,16 @@
             <span>GitHub</span>
           </a>
         </nav>
-        <figure class="montage">
-          <div class="montage-rows">
-            <img src="docs/assets/readme/hero_rgb_row_1.jpg" alt="A strip of egocentric indoor photographs: a bedroom, a dining room, a corridor, offices and shelves." width="2816" height="256">
-            <img src="docs/assets/readme/hero_rgb_row_2.jpg" alt="" width="2816" height="256">
-            <img src="docs/assets/readme/hero_rgb_row_3.jpg" alt="" width="2816" height="256">
+        <div class="reel-block">
+          <div class="hero-reel" aria-hidden="true">
+            <div class="hero-reel-row"><div class="hero-reel-track"><img src="docs/assets/readme/hero_rgb_row_1.jpg" alt=""><img src="docs/assets/readme/hero_rgb_row_1.jpg" alt=""></div></div>
+            <div class="hero-reel-row reverse"><div class="hero-reel-track"><img src="docs/assets/readme/hero_rgb_row_2.jpg" alt=""><img src="docs/assets/readme/hero_rgb_row_2.jpg" alt=""></div></div>
+            <div class="hero-reel-row"><div class="hero-reel-track"><img src="docs/assets/readme/hero_rgb_row_3.jpg" alt=""><img src="docs/assets/readme/hero_rgb_row_3.jpg" alt=""></div></div>
+            <div class="hero-reel-row reverse"><div class="hero-reel-track"><img src="docs/assets/readme/hero_rgb_row_4.jpg" alt=""><img src="docs/assets/readme/hero_rgb_row_4.jpg" alt=""></div></div>
+            <div class="hero-reel-row"><div class="hero-reel-track"><img src="docs/assets/readme/hero_rgb_row_5.jpg" alt=""><img src="docs/assets/readme/hero_rgb_row_5.jpg" alt=""></div></div>
           </div>
-          <figcaption>Egocentric indoor views. Each one shows only part of the floor.</figcaption>
-        </figure>
+          <div class="reel-caption"><span>Five rows of egocentric indoor views from FlatLands.</span><button type="button" class="motion-button" data-motion-toggle>Pause images</button></div>
+        </div>
       </div>
     </header>
 
@@ -1327,6 +1444,179 @@
             <div><dt>metric 3D source datasets</dt><dd>6</dd></div>
             <div><dt>methods compared</dt><dd>11</dd></div>
           </dl>
+        </div>
+      </section>
+
+      <section id="results">
+        <div class="wrap">
+          <p class="kicker">Results</p>
+          <h2>What happens when we plan with a completed map?</h2>
+          <p class="prose">We planned routes on predicted floormaps, then checked them against ground-truth floor. The evaluation covers 4,000 start–goal tasks across 500 RGB-to-BEV test scenes (250 in-distribution and 250 held-out source). Each task has a feasible ground-truth path.</p>
+          <figure class="planning-explainer" data-plan-motion="running">
+          <p class="kicker">Schematic walkthrough</p>
+          <h3>How the offline planning evaluation works</h3>
+          <p>Four predicted maps give a floor frequency per cell. Within valid support, the risk-weighted planner admits cells marked as floor by at least one sample and can charge more where fewer samples agree. The goal is always traversable. Dijkstra searches the weighted grid, then the route is checked against valid ground-truth floor.</p>
+          <button type="button" class="plan-motion-button" data-plan-toggle>Pause walkthrough</button>
+          <div class="planning-diagram">
+          <article><h4>1. Sample maps</h4><svg viewBox="0 0 200 200" role="img" aria-label="Four sample maps. Green squares are predicted floor; pale squares are other cells." xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="12" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="28" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="28" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="28" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="28" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="28" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="44" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="60" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="60" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="60" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="60" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="60" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="76" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="12" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="12" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="28" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="28" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="28" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="28" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="28" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="44" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="44" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="60" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="60" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="60" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="60" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="60" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="76" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="76" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="106" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="122" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="122" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="122" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="122" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="122" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="138" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="138" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="138" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="138" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="138" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="154" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="10" y="170" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="26" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="42" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="58" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="74" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="106" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="106" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="122" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="122" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="122" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="122" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="122" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="138" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="138" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="138" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="138" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="138" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="154" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="154" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="108" y="170" width="16" height="16" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="124" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="140" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="156" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="172" y="170" width="16" height="16" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/></svg><p>Green cells are predicted floor in each of four maps.</p></article>
+          <article><h4>2. Count floor votes</h4><svg viewBox="0 0 200 200" role="img" aria-label="Floor frequency grid. Numbers count how many of the four samples mark a cell as floor." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="20" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="100.0" y="41.120000000000005" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="116" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="52" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="100.0" y="73.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="116" y="52" width="32" height="32" fill="#70a67d" stroke="#f9fbf5" stroke-width="1"/><text x="132.0" y="73.12" text-anchor="middle" fill="#193e28" font-size="13" font-family="system-ui">3</text><rect x="148" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="36.0" y="105.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="52" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="68.0" y="105.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="84" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="100.0" y="105.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="116" y="84" width="32" height="32" fill="#99c1a0" stroke="#f9fbf5" stroke-width="1"/><text x="132.0" y="105.12" text-anchor="middle" fill="#193e28" font-size="13" font-family="system-ui">2</text><rect x="148" y="84" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="116" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="36.0" y="137.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="52" y="116" width="32" height="32" fill="#c2d8bd" stroke="#f9fbf5" stroke-width="1"/><text x="68.0" y="137.12" text-anchor="middle" fill="#193e28" font-size="13" font-family="system-ui">1</text><rect x="84" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="148" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="36.0" y="169.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="52" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/></svg><p>Numbers count the samples marking each cell as floor.</p></article>
+          <article><h4>3. Plan a route</h4><svg viewBox="0 0 200 200" role="img" aria-label="Planning on the frequency grid. The start is at bottom left and the goal near the top. A white path follows cells all four samples mark as floor." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="20" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="100.0" y="41.120000000000005" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="116" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="52" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="100.0" y="73.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="116" y="52" width="32" height="32" fill="#70a67d" stroke="#f9fbf5" stroke-width="1"/><text x="132.0" y="73.12" text-anchor="middle" fill="#193e28" font-size="13" font-family="system-ui">3</text><rect x="148" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="36.0" y="105.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="52" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="68.0" y="105.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="84" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="100.0" y="105.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="116" y="84" width="32" height="32" fill="#99c1a0" stroke="#f9fbf5" stroke-width="1"/><text x="132.0" y="105.12" text-anchor="middle" fill="#193e28" font-size="13" font-family="system-ui">2</text><rect x="148" y="84" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="116" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="36.0" y="137.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="52" y="116" width="32" height="32" fill="#c2d8bd" stroke="#f9fbf5" stroke-width="1"/><text x="68.0" y="137.12" text-anchor="middle" fill="#193e28" font-size="13" font-family="system-ui">1</text><rect x="84" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="148" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><text x="36.0" y="169.12" text-anchor="middle" fill="#fff" font-size="13" font-family="system-ui">4</text><rect x="52" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><path class="schematic-route" d="M36 164 L36 132 L68 100 L100 100 L100 36" fill="none" stroke="#fff4cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="164" r="6" fill="#fff4cf" stroke="#143c28" stroke-width="2"/><circle cx="100" cy="36" r="6" fill="#e17745" stroke="#143c28" stroke-width="2"/></svg><p>Dijkstra searches a weighted grid from start (white) to goal (orange).</p></article>
+          <article><h4>4. Check the route</h4><svg viewBox="0 0 200 200" role="img" aria-label="Checking against ground truth. In this illustrative example every cell on the route is ground-truth floor." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="20" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="20" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="52" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="52" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="52" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="84" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="84" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="116" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="116" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="116" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="20" y="148" width="32" height="32" fill="#3e7d55" stroke="#f9fbf5" stroke-width="1"/><rect x="52" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="84" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="116" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><rect x="148" y="148" width="32" height="32" fill="#e4ebe0" stroke="#f9fbf5" stroke-width="1"/><path d="M36 164 L36 132 L68 100 L100 100 L100 36" fill="none" stroke="#fff4cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="164" r="6" fill="#fff4cf" stroke="#143c28" stroke-width="2"/><circle cx="100" cy="36" r="6" fill="#e17745" stroke="#143c28" stroke-width="2"/></svg><p>In this illustration, the entire route lies on valid ground-truth floor.</p></article>
+          </div>
+          <figcaption><strong>Schematic.</strong> These invented maps and route explain the offline evaluation; they are not an experimental result.</figcaption>
+          </figure>
+          <div class="planning-feature">
+            <div class="planning-copy">
+              <p class="eyebrow">Offline planning · point robot</p>
+              <p class="planning-number">83.28<span>%</span></p>
+              <h3>of tasks returned a route entirely on valid ground-truth floor</h3>
+              <p>Risk-weighted planning with FM+XAttn samples had the highest safe success among the learned planners. Dijkstra's algorithm planned on an 8-connected grid for a point robot without footprint inflation.</p>
+              <a href="https://arxiv.org/abs/2603.16016">Read the paper ↗</a>
+            </div>
+            <figure class="planning-chart">
+              <figcaption><strong>Safe success</strong><span>Share of all 4,000 tasks with a route entirely on ground-truth floor · higher is better</span></figcaption>
+              <ol class="bar-chart">
+                <li><span class="bar-label">All-Floor</span><span class="bar-track"><span style="--value:62.68%"></span></span><strong>62.68%</strong></li>
+                <li><span class="bar-label">U-Net / PConv-UNet</span><span class="bar-track"><span style="--value:78.20%"></span></span><strong>78.20%</strong></li>
+                <li><span class="bar-label">FM+XAttn · mean map</span><span class="bar-track"><span style="--value:79.55%"></span></span><strong>79.55%</strong></li>
+                <li><span class="bar-label">Diffusion / Flow Matching · risk-weighted</span><span class="bar-track"><span style="--value:83.05%"></span></span><strong>83.05%</strong></li>
+                <li class="highlight"><span class="bar-label">FM+XAttn · risk-weighted</span><span class="bar-track"><span style="--value:83.28%"></span></span><strong>83.28%</strong></li>
+                <li><span class="bar-label">Ground-truth oracle</span><span class="bar-track"><span style="--value:100%"></span></span><strong>100%</strong></li>
+              </ol>
+              <div class="chart-scale" aria-hidden="true"><span></span><span class="scale-ticks"><span>0%</span><span>100%</span></span><span></span></div>
+            </figure>
+          </div>
+          <p class="planning-note">The mean-map and risk-weighted planners differ in both cell admission and cost, so their gap does not isolate the effect of sampling. This is an offline evaluation, not closed-loop robot navigation. See the planning experiment in the <a href="https://arxiv.org/abs/2603.16016">paper</a>.</p>
+          <figure class="paper-figure">
+            <div class="paper-figure-heading"><h3>Four completions, one observation</h3></div>
+            <a class="paper-figure-image" href="docs/assets/readme/paper_sample_disagreement.png" aria-label="Open the completion comparison at full size: shared maps, four LaMa-Ensemble and four FM+XAttn completions, and their cellwise variance">
+            <img src="docs/assets/readme/paper_sample_disagreement.png" width="1890" height="740" loading="lazy" alt="Comparison of shared observed and target maps, four LaMa-Ensemble completions, four FM plus cross-attention completions, and their per-cell variance in a multi-room ScanNet++ scene.">
+            </a>
+            <figcaption>Four completions per method and their cellwise disagreement in a ScanNet++ scene. This example uses source geometry; the planning study uses RGB-derived maps. Select the image to enlarge it.</figcaption>
+          </figure>
+          <div class="result-intro"><h2>One map, or a set of possibilities?</h2><p class="prose">Overlap and set scores tell different stories. These results use the source-geometry track.</p></div>
+          <ul class="findings">
+            <li><article class="card finding"><p class="figure-number">0.854</p><p class="figure-label">held-out IoU from labelling every unseen cell as floor</p><h3>Overlap rewards guessing floor</h3><p>On 1,386 challenging cases with little visible floor and a non-floor majority, the same rule falls to 0.191 while U-Net keeps 0.468.</p></article></li>
+            <li><article class="card finding"><p class="figure-number">3 of 3</p><p class="figure-label">generators beat U-Net as sets, on both splits</p><h3>Sets capture more possibilities</h3><p>Scored as sets of four with masked energy score, every generator improves on U-Net in distribution and on the held-out source; FM+XAttn scores best.</p></article></li>
+          </ul>
+
+          <div class="tables">
+            <div class="table-wrap" role="region" aria-labelledby="table-single" tabindex="0">
+              <table>
+                <caption id="table-single">
+                  Single completed map: floor IoU
+                  <span>Source-geometry track. Higher is better. In-distribution values are means over the five training sources.</span>
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">In-distribution</th>
+                    <th scope="col">Held-out source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">All-Floor</th>
+                    <td>0.661</td>
+                    <td>0.854</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NN Propagation</th>
+                    <td>0.620</td>
+                    <td>0.779</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LaMa</th>
+                    <td>0.623</td>
+                    <td>0.672</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PConv-UNet</th>
+                    <td>0.758</td>
+                    <td>0.870 <span class="tag">tied best</span></td>
+                  </tr>
+                  <tr class="best">
+                    <th scope="row">U-Net</th>
+                    <td>0.763 <span class="tag">best</span></td>
+                    <td>0.870 <span class="tag">tied best</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap" role="region" aria-labelledby="table-sets" tabindex="0">
+              <table>
+                <caption id="table-sets">
+                  Set of four completions: masked energy score
+                  <span>Source-geometry track. Lower is better. For a single deterministic map the score equals 1 minus IoU.</span>
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">In-distribution</th>
+                    <th scope="col">Held-out source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">U-Net, one map</th>
+                    <td>0.237</td>
+                    <td>0.130</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LaMa-Ensemble</th>
+                    <td>0.195</td>
+                    <td>0.149</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Diffusion</th>
+                    <td>0.174</td>
+                    <td>0.097</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Flow Matching</th>
+                    <td>0.173</td>
+                    <td>0.101</td>
+                  </tr>
+                  <tr class="best">
+                    <th scope="row">FM+XAttn</th>
+                    <td>0.161 <span class="tag">best</span></td>
+                    <td>0.095 <span class="tag">best</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <ul class="facts-row">
+            <li>
+              <strong>The pattern holds on real images</strong>
+              On 1,000 real frames, without fine-tuning, U-Net again gives the
+              best single map (IoU 0.564). Every generator scores better as a
+              set: MES 0.293 to 0.308 against 0.436. Diffusion leads there.
+            </li>
+            <li>
+              <strong>Guessing floor is not safe</strong>
+              In the same offline comparison, a planner that treats every
+              unseen cell as floor finds a path for every task, but only
+              62.68% of those paths stay on ground-truth floor.
+            </li>
+            <li>
+              <strong>Samples cost time</strong>
+              On one A100 GPU a deterministic completion takes 63 to 81 ms.
+              Drawing four generative samples takes 1.7 to 6.7 seconds.
+            </li>
+          </ul>
+
+          <div class="caveats">
+            <h3>Reading these numbers</h3>
+            <ul>
+              <li>Single-model results come from one training seed. The standard deviations reported in the paper describe variation across sources or observations, not across training runs.</li>
+              <li>In-distribution and held-out columns use different averaging: means over sources against means over observations.</li>
+              <li>The benchmark covers binary floor support only, with a simplified pinhole camera. It does not model stairs, slopes or other graded traversability.</li>
+              <li>The sources emphasise North American and European interiors, which may limit how far the results generalise.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -1372,8 +1662,7 @@
               <figure class="panel">
                 <img src="docs/assets/readme/process_pipeline.png" alt="An RGB frame passes through depth estimation and floor segmentation, is projected to a bird's-eye-view observed-floor map and an unobserved mask, and a conditional model samples four completed floormaps." width="1320" height="387" loading="lazy" decoding="async">
                 <figcaption>
-                  The RGB-to-floormap process for a generative model. This
-                  diagram comes from an earlier version of the paper.
+                  The RGB-to-floormap process for a generative model.
                 </figcaption>
               </figure>
             </li>
@@ -1432,11 +1721,9 @@
           <p class="kicker">Why sets matter</p>
           <h2>Ambiguity is the point</h2>
           <p class="prose">
-            The four layouts below are real ground-truth floormaps from
-            different scenes, not model samples. They agree on one shared
-            observation and differ only where it gives no evidence. A method
-            that returns one map cannot represent this. A set of completions
-            can.
+            These ground-truth floormaps come from four scenes. They share
+            the same observation but differ in unseen space. A set of
+            completions can represent these alternatives.
           </p>
           <ul class="maps six">
             <li>
@@ -1756,185 +2043,6 @@
         </div>
       </section>
 
-      <section id="results">
-        <div class="wrap">
-          <p class="kicker">Results</p>
-          <h2>The most accurate single map is not the most useful one</h2>
-          <p class="prose">
-            Overlap and usefulness rank methods differently. The numbers here
-            are from the current manuscript,
-            <a href="https://arxiv.org/abs/2603.16016">arXiv:2603.16016</a>
-            (version 4).
-          </p>
-
-          <ul class="findings">
-            <li>
-              <article class="card finding">
-                <p class="figure-number">0.854</p>
-                <p class="figure-label">IoU from labelling every unseen cell as floor, held-out source</p>
-                <h3>Overlap rewards guessing floor</h3>
-                <p>
-                  That score is simply the share of evaluated cells that are
-                  floor. On 1,386 challenging cases with little visible floor
-                  and a non-floor majority, the same rule falls to 0.191 while
-                  U-Net keeps 0.468.
-                </p>
-              </article>
-            </li>
-            <li>
-              <article class="card finding">
-                <p class="figure-number">3 of 3</p>
-                <p class="figure-label">generators that beat U-Net when scored as sets, on both splits</p>
-                <h3>Sets beat the best single map</h3>
-                <p>
-                  U-Net gives the most accurate single maps. Scored as sets of
-                  four with MES, every generator does better than U-Net in
-                  distribution and on the held-out source, and FM+XAttn is
-                  best. LaMa-Ensemble beats U-Net only in distribution.
-                </p>
-              </article>
-            </li>
-            <li>
-              <article class="card finding">
-                <p class="figure-number">83%</p>
-                <p class="figure-label">Safe Success in offline planning over FM+XAttn samples</p>
-                <h3>Samples support safer offline planning</h3>
-                <p>
-                  This is an offline comparison on 4,000 point-goal tasks in
-                  500 RGB-to-BEV test scenes, with routes checked against
-                  ground-truth floor. It is not closed-loop robot navigation.
-                  U-Net's maps give 78%, and the same samples collapsed into
-                  one map give 80%. That last gap does not isolate sampling:
-                  the two planners differ in both which cells they admit and
-                  what those cells cost.
-                </p>
-              </article>
-            </li>
-          </ul>
-
-          <div class="tables">
-            <div class="table-wrap" role="region" aria-labelledby="table-single" tabindex="0">
-              <table>
-                <caption id="table-single">
-                  Single completed map: floor IoU
-                  <span>Source-geometry track. Higher is better. In-distribution values are means over the five training sources.</span>
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Method</th>
-                    <th scope="col">In-distribution</th>
-                    <th scope="col">Held-out source</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">All-Floor</th>
-                    <td>0.661</td>
-                    <td>0.854</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">NN Propagation</th>
-                    <td>0.620</td>
-                    <td>0.779</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">LaMa</th>
-                    <td>0.623</td>
-                    <td>0.672</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">PConv-UNet</th>
-                    <td>0.758</td>
-                    <td>0.870 <span class="tag">tied best</span></td>
-                  </tr>
-                  <tr class="best">
-                    <th scope="row">U-Net</th>
-                    <td>0.763 <span class="tag">best</span></td>
-                    <td>0.870 <span class="tag">tied best</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="table-wrap" role="region" aria-labelledby="table-sets" tabindex="0">
-              <table>
-                <caption id="table-sets">
-                  Set of four completions: masked energy score
-                  <span>Source-geometry track. Lower is better. For a single deterministic map the score equals 1 minus IoU.</span>
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Method</th>
-                    <th scope="col">In-distribution</th>
-                    <th scope="col">Held-out source</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">U-Net, one map</th>
-                    <td>0.237</td>
-                    <td>0.130</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">LaMa-Ensemble</th>
-                    <td>0.195</td>
-                    <td>0.149</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Diffusion</th>
-                    <td>0.174</td>
-                    <td>0.097</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Flow Matching</th>
-                    <td>0.173</td>
-                    <td>0.101</td>
-                  </tr>
-                  <tr class="best">
-                    <th scope="row">FM+XAttn</th>
-                    <td>0.161 <span class="tag">best</span></td>
-                    <td>0.095 <span class="tag">best</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <ul class="facts-row">
-            <li>
-              <strong>The pattern holds on real images</strong>
-              On 1,000 real frames, without fine-tuning, U-Net again gives the
-              best single map (IoU 0.564). Every generator scores better as a
-              set: MES 0.293 to 0.308 against 0.436. Diffusion leads there.
-            </li>
-            <li>
-              <strong>Guessing floor is not safe</strong>
-              In the same offline comparison, a planner that treats every
-              unseen cell as floor finds a path for every task, but only
-              62.68% of those paths stay on ground-truth floor.
-            </li>
-            <li>
-              <strong>Samples cost time</strong>
-              On one A100 GPU a deterministic completion takes 63 to 81 ms.
-              Drawing four generative samples takes 1.7 to 6.7 seconds.
-            </li>
-          </ul>
-
-          <div class="caveats">
-            <h3>Reading these numbers</h3>
-            <ul>
-              <li>Single-model results come from one training seed. The standard deviations reported in the paper describe variation across sources or observations, not across training runs.</li>
-              <li>The paper also reports the best of four samples chosen with the ground truth. That measures candidate quality and is not a selection rule usable at test time, so it is not shown here.</li>
-              <li>The planning comparison is offline: routes are planned on predicted maps and checked against ground-truth floor. Closed-loop navigation, where a robot acts on its samples, is left as the next step.</li>
-              <li>Collapsing samples into one map changes both which cells are admitted and what they cost, so that comparison does not isolate the effect of sampling.</li>
-              <li>In-distribution and held-out columns use different averaging: means over sources against means over observations.</li>
-              <li>The benchmark covers binary floor support only, with a simplified pinhole camera. It does not model stairs, slopes or other graded traversability.</li>
-              <li>The sources emphasise North American and European interiors, which may limit how far the results generalise.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
       <section class="tint" id="download">
         <div class="wrap split">
           <div>
@@ -2061,6 +2169,47 @@ unzip FlatLands_final_dataset.zip -d FlatLands</code></pre>
 
     <script>
       (() => {
+        const root = document.documentElement;
+        const themeButton = document.querySelector("[data-theme-toggle]");
+        const motionButton = document.querySelector("[data-motion-toggle]");
+        const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)");
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem("flatlands-theme"); } catch (_) {}
+        const setTheme = (theme) => {
+          root.dataset.theme = theme;
+          const night = theme === "night";
+          themeButton.setAttribute("aria-label", night ? "Switch to day theme" : "Switch to night theme");
+          themeButton.innerHTML = night ? "☀ <span>Day</span>" : "☾ <span>Night</span>";
+        };
+        setTheme(savedTheme === "night" || savedTheme === "day" ? savedTheme : preferredTheme.matches ? "night" : "day");
+        themeButton.addEventListener("click", () => {
+          const next = root.dataset.theme === "night" ? "day" : "night";
+          setTheme(next);
+          try { localStorage.setItem("flatlands-theme", next); } catch (_) {}
+        });
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const setMotion = (paused) => {
+          root.dataset.motion = paused ? "paused" : "running";
+          motionButton.textContent = paused ? "Play images" : "Pause images";
+        };
+        setMotion(reducedMotion.matches);
+        motionButton.addEventListener("click", () => setMotion(root.dataset.motion !== "paused"));
+        const planningFigure = document.querySelector(".planning-explainer");
+        const planningButton = document.querySelector("[data-plan-toggle]");
+        const setPlanningMotion = (state) => {
+          const playing = state === "playing";
+          planningFigure.dataset.planMotion = playing ? (reducedMotion.matches ? "explicit" : "running") : state;
+          planningButton.textContent = playing ? "Pause walkthrough" : "Play walkthrough";
+        };
+        setPlanningMotion(reducedMotion.matches ? "static" : "playing");
+        planningButton.addEventListener("click", () => {
+          const state = planningFigure.dataset.planMotion;
+          setPlanningMotion(state === "paused" || state === "static" ? "playing" : "paused");
+        });
+        reducedMotion.addEventListener("change", (event) => {
+          setMotion(event.matches);
+          setPlanningMotion(event.matches ? "static" : "playing");
+        });
         const copyText = async (text) => {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);

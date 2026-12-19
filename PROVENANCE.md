@@ -127,3 +127,7 @@ Example:
 ```
 
 This metadata is intended to support dataset auditing, split verification, reproducibility, and source-level analysis without redistributing the upstream source artifacts.
+
+## Project-page paper figure
+
+`docs/assets/readme/paper_sample_disagreement.png` is a 300 dpi crop of Figure 4 on page 8 of the local ICLR manuscript's `output/arxiv/FlatLands.pdf` (SHA-256 `52018beff3d9996c4fac41ba9ce1ba0d40c1ef5a9fb9834dc12ad0d9de0197d4`). The figure shows source-geometry-conditioned completions and per-cell disagreement for a ScanNet++ scene. It is not identified as an example from the separate RGB-to-BEV planning cohort.
