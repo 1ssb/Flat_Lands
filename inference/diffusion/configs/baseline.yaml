@@ -1,0 +1,16 @@
+{
+  "model": {
+    "base_channels": 64,
+    "channel_mults": [
+      1,
+      2,
+      4,
+      4
+    ],
+    "num_res_blocks": 2,
+    "time_embed_dim": 256,
+    "use_attention": true,
+    "attn_num_heads": 8
+  },
+  "num_timesteps": 1000
+}

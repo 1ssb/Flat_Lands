@@ -38,7 +38,8 @@ instead of forcing a single guess.
 ## Release Status
 
 - Dataset archive and Hub preview are live on [Hugging Face](https://huggingface.co/datasets/Rudra1ssb/FlatLands).
-- Model weights, construction code, and additional benchmark tooling are planned for release in this repository.
+- Inference code for five candidate models is in [`inference/`](inference/README.md). Weight distribution and licensing are under review.
+- Construction code and additional benchmark tooling are planned for release.
 - This repository does not redistribute upstream RGB-D captures, meshes, point clouds, panoramas, or source archives.
 
 ## At A Glance

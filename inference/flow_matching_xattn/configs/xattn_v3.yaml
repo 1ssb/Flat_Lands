@@ -1,0 +1,24 @@
+{
+  "model": {
+    "architecture": "xattn_v3",
+    "base_channels": 64,
+    "channel_mults": [
+      1,
+      2,
+      4,
+      4
+    ],
+    "num_res_blocks": 2,
+    "time_embed_dim": 128,
+    "use_attention": true,
+    "attn_num_heads": 4,
+    "gradient_checkpointing": true,
+    "xattn_start_level": 2
+  },
+  "cfg": {
+    "p_uncond": 0.1,
+    "guidance_scale": 2.0,
+    "lambda_bce": 1.0,
+    "focal_gamma": 2.0
+  }
+}
