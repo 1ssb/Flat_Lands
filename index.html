@@ -3,1348 +3,2100 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="FlatLands turns one partial egocentric view into a distribution of plausible metric indoor floormaps for uncertainty-aware navigation.">
-    <meta name="theme-color" content="#090b0d">
-    <meta property="og:title" content="FlatLands — Generative Floormap Completion">
-    <meta property="og:description" content="A dataset and benchmark for uncertainty-aware metric floormap completion from a single egocentric view.">
+    <meta name="description" content="FlatLands is a dataset and benchmark for completing a metric indoor floormap from a single egocentric view: 270,575 observations from 17,656 scene records across six 3D datasets, with eleven methods compared.">
+    <meta name="theme-color" content="#0d1720">
+    <meta property="og:title" content="FlatLands: Indoor floormap completion from a single egocentric view">
+    <meta property="og:description" content="A dataset and benchmark for single-view indoor floor-map completion in metric bird's-eye view, comparing deterministic and generative methods.">
     <meta property="og:image" content="https://1ssb.github.io/Flat_Lands/docs/assets/readme/observation_synthesis.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://1ssb.github.io/Flat_Lands/">
     <link rel="canonical" href="https://1ssb.github.io/Flat_Lands/">
-    <title>FlatLands — Generative Floormap Completion</title>
+    <title>FlatLands: Indoor floormap completion from a single egocentric view</title>
     <style>
       :root {
-        --ink: #141518;
-        --muted: #5a6170;
-        --panel: #f6f7f4;
-        --line: #d9ded6;
-        --accent: #0b6f8a;
-        --accent-2: #b6541f;
-        --paper: #ffffff;
+        color-scheme: light dark;
+        --bg: #faf9f5;
+        --surface: #ffffff;
+        --sunken: #f1f0ea;
+        --ink: #15181d;
+        --muted: #535b68;
+        --line: #d8dbd1;
+        --accent: #0a5c73;
+        --warm: #9c3f15;
+        --plan: #0d1720;
+        --plan-line: rgba(126, 190, 214, 0.13);
+        --plan-line-fine: rgba(126, 190, 214, 0.06);
+        --plan-ink: #eef3f6;
+        --plan-muted: #a9bac6;
+        --focus: #b3470f;
+        --radius: 10px;
+        --measure: 68ch;
+        --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
       }
 
-      * {
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1217;
+          --surface: #161b22;
+          --sunken: #1b212a;
+          --ink: #e9edf2;
+          --muted: #a5afbc;
+          --line: #2b343f;
+          --accent: #74c8df;
+          --warm: #f2a877;
+          --focus: #ffb37d;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.5rem;
+        -webkit-text-size-adjust: 100%;
       }
 
       body {
         margin: 0;
+        background: var(--bg);
         color: var(--ink);
-        background: var(--paper);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.55;
-      }
-
-      a {
-        color: var(--accent);
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
+        font-family: var(--font);
+        font-size: 1.0625rem;
+        line-height: 1.65;
       }
 
       img {
         display: block;
         max-width: 100%;
+        height: auto;
       }
 
-      .hero {
-        position: relative;
-        min-height: 88vh;
-        display: grid;
-        align-items: end;
-        overflow: hidden;
-        background: #090b0d;
-        color: #fff;
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 0.07em;
       }
 
-      .hero-reel {
-        position: absolute;
-        z-index: 0;
-        inset: 0;
-        display: grid;
-        grid-template-rows: repeat(5, minmax(0, 1fr));
-        overflow: hidden;
+      a:hover {
+        text-decoration-thickness: 0.14em;
       }
 
-      .hero-reel-row {
-        min-height: 0;
-        overflow: hidden;
-      }
-
-      .hero-reel-row + .hero-reel-row {
-        border-top: 2px solid rgba(255, 255, 255, 0.22);
-      }
-
-      .hero-reel-track {
-        display: flex;
-        width: max-content;
-        height: 100%;
-        animation: hero-reel-scroll 82s linear infinite;
-        will-change: transform;
-      }
-
-      .hero-reel-row.reverse .hero-reel-track {
-        animation-direction: reverse;
-        animation-duration: 86s;
-      }
-
-      .hero-reel-track img {
-        width: 110vw;
-        min-width: 110vw;
-        max-width: none;
-        height: 100%;
-        flex: 0 0 auto;
-        object-fit: cover;
-      }
-
-      @keyframes hero-reel-scroll {
-        from {
-          transform: translateX(0);
-        }
-
-        to {
-          transform: translateX(-50%);
-        }
-      }
-
-      .hero::before {
-        position: absolute;
-        z-index: 1;
-        inset: 0;
-        content: "";
-        background:
-          linear-gradient(90deg, rgba(4, 7, 9, 0.94) 0%, rgba(4, 7, 9, 0.78) 38%, rgba(4, 7, 9, 0.12) 76%),
-          linear-gradient(180deg, rgba(4, 7, 9, 0.04) 0%, rgba(4, 7, 9, 0.7) 100%);
-      }
-
-      .hero-inner,
-      .section-inner {
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
-      }
-
-      .hero-inner {
-        position: relative;
-        z-index: 2;
-        padding: 96px 0 58px;
-      }
-
-      .hero-main {
-        width: min(760px, 100%);
-      }
-
-      .hero-authors {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px 10px;
-        margin-bottom: 6px;
-        color: #d5dddc;
-        font-size: 0.96rem;
-      }
-
-      .hero-authors a {
-        color: #fff;
-        font-weight: 700;
-        text-decoration: none;
-      }
-
-      .hero-authors a:hover {
-        text-decoration: underline;
-      }
-
-      .hero-authors span {
-        color: #efb88f;
-      }
-
-      .hero-correspondence {
-        margin: 0 0 18px;
-        color: #aeb6b8;
-        font-size: 0.82rem;
-      }
-
-      .hero-correspondence a {
-        color: #d5dddc;
-      }
-
-      .hero-correspondence a:hover {
-        text-decoration: underline;
-      }
-
-      .eyebrow {
-        margin: 0 0 10px;
-        color: #f5d5bd;
-        font-size: 0.9rem;
-        font-weight: 700;
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+        border-radius: 4px;
       }
 
       h1,
       h2,
-      h3,
+      h3 {
+        margin: 0;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+
+      h2 {
+        font-size: clamp(1.6rem, 1.1rem + 2vw, 2.35rem);
+      }
+
+      h3 {
+        font-size: 1.15rem;
+        letter-spacing: -0.005em;
+      }
+
       p {
-        margin-top: 0;
+        margin: 0;
       }
 
-      h1 {
-        width: min(880px, 100%);
-        margin-bottom: 14px;
-        font-size: clamp(2.9rem, 8vw, 6.4rem);
-        line-height: 0.96;
-        letter-spacing: 0;
+      .wrap {
+        width: min(100% - 2.5rem, 72rem);
+        margin-inline: auto;
       }
 
-      .hero-copy {
-        width: min(760px, 100%);
-        margin-bottom: 28px;
-        color: #eef5f4;
-        font-size: clamp(1.05rem, 2.2vw, 1.36rem);
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 100;
+        padding: 0.7rem 1rem;
+        background: var(--surface);
+        color: var(--ink);
+        border: 2px solid var(--focus);
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar .wrap {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        min-height: 3.5rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--ink);
+        font-weight: 750;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .brand svg {
+        flex: none;
+      }
+
+      .topbar nav {
+        margin-left: auto;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .topbar nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .topbar ul {
+        display: flex;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .topbar nav a {
+        display: block;
+        padding: 0.55rem 0.7rem;
+        border-radius: 7px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 550;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .topbar nav a:hover {
+        background: var(--sunken);
+        color: var(--ink);
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background-color: var(--plan);
+        background-image:
+          linear-gradient(var(--plan-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--plan-line) 1px, transparent 1px),
+          linear-gradient(var(--plan-line-fine) 1px, transparent 1px),
+          linear-gradient(90deg, var(--plan-line-fine) 1px, transparent 1px);
+        background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+        color: var(--plan-ink);
+      }
+
+      .hero .wrap {
+        padding-block: clamp(3rem, 2rem + 5vw, 5.5rem) clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0 0 1.5rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .chip {
+        padding: 0.28rem 0.7rem;
+        border: 1px solid rgba(169, 186, 198, 0.45);
+        border-radius: 999px;
+        color: var(--plan-ink);
+        font-size: 0.84rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .chip.venue {
+        background: #f4d58a;
+        border-color: #f4d58a;
+        color: #2a1e02;
+      }
+
+      a.chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 2.25rem;
+        padding: 0.35rem 0.85rem 0.35rem 0.65rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      a.chip:hover {
+        background: #ffe3a3;
+      }
+
+      a.chip .or-icon {
+        flex: none;
+        width: 1.4rem;
+        height: 1.4rem;
+      }
+
+      .hero a.chip:focus-visible {
+        outline-color: #ffffff;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 1.6rem + 7vw, 6rem);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+
+      .hero-title {
+        max-width: 30ch;
+        margin-top: 1rem;
+        color: var(--plan-ink);
+        font-size: clamp(1.3rem, 1rem + 1.4vw, 1.9rem);
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+
+      .authors {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.4rem;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 1.06rem;
+        font-weight: 600;
+      }
+
+      .hero a {
+        color: var(--plan-ink);
+      }
+
+      .affiliation {
+        margin-top: 0.45rem;
+        color: var(--plan-muted);
+        font-size: 0.96rem;
+        overflow-wrap: anywhere;
+      }
+
+      .lede {
+        max-width: 58ch;
+        margin-top: 1.75rem;
+        color: #d8e2e9;
+        font-size: 1.16rem;
+        line-height: 1.6;
       }
 
       .actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 0.75rem;
+        margin-top: 2rem;
       }
 
       .button {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 9px;
-        min-height: 44px;
-        padding: 10px 16px;
-        border: 1px solid transparent;
-        border-radius: 6px;
-        font-weight: 700;
+        gap: 0.6rem;
+        min-height: 3rem;
+        padding: 0.7rem 1.15rem;
+        border: 1.5px solid transparent;
+        border-radius: 9px;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 650;
+        line-height: 1.2;
         text-decoration: none;
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
-        transition: transform 160ms ease, box-shadow 160ms ease;
+        cursor: pointer;
+        transition: transform 120ms ease;
       }
 
-      .button img {
-        width: 20px;
-        height: 20px;
-        flex: 0 0 20px;
+      .button img,
+      .button .or-icon {
+        flex: none;
+        width: 1.35rem;
+        height: 1.35rem;
       }
 
       .button:hover {
         transform: translateY(-1px);
-        box-shadow: 0 11px 26px rgba(0, 0, 0, 0.26);
-      }
-
-      .button:focus-visible {
-        outline: 3px solid #fff;
-        outline-offset: 3px;
       }
 
       .button.huggingface {
-        color: #191919;
         background: #ffd21e;
+        color: #1c1500;
       }
 
       .button.arxiv {
-        color: #fff;
         background: #b31b1b;
+        color: #ffffff;
       }
 
+      .button.arxiv {
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .button.openreview,
       .button.github {
-        color: #171515;
-        background: #fff;
+        background: #ffffff;
+        color: #12161b;
       }
 
-
-      main {
-        background: var(--paper);
+      .or-icon {
+        border-radius: 4px;
       }
 
-      section {
-        border-top: 1px solid var(--line);
-        padding: 64px 0;
+      .hero .button:focus-visible {
+        outline-color: #ffffff;
       }
 
-      .visual-story {
-        border-top: 0;
-        background: #111418;
-        color: #f4f7f5;
+      .montage {
+        margin: clamp(2.25rem, 1.5rem + 3vw, 3.5rem) 0 0;
       }
 
-      .visual-intro {
+      .montage-rows {
         display: grid;
-        grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1.28fr);
-        gap: 36px;
-        align-items: end;
-        padding-bottom: 34px;
-        border-bottom: 1px solid #353b40;
-      }
-
-      .visual-intro h2,
-      .visual-intro p {
-        margin-bottom: 0;
-      }
-
-      .visual-intro p,
-      .visual-copy p,
-      .visual-figure figcaption {
-        color: #bfc8c9;
-      }
-
-      .visual-step {
-        display: grid;
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 32px;
-        align-items: center;
-        padding-top: 40px;
-      }
-
-      .visual-step + .visual-step {
-        margin-top: 40px;
-        border-top: 1px solid #353b40;
-      }
-
-      .visual-index {
-        margin-bottom: 8px;
-        color: #efb88f;
-        font-size: 0.78rem;
-        font-weight: 800;
-        text-transform: uppercase;
-      }
-
-      .visual-copy h3 {
-        margin-bottom: 10px;
-        font-size: 1.35rem;
-        line-height: 1.15;
-      }
-
-      .visual-copy p {
-        margin-bottom: 0;
-        font-size: 0.94rem;
-      }
-
-      .visual-figure img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: auto;
-        border: 0;
-        border-radius: 6px;
-        object-fit: contain;
-      }
-
-      .visual-figure figcaption {
-        margin-top: 10px;
-        text-align: left;
-      }
-
-      .lead-row {
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
-        gap: 36px;
-        align-items: start;
-      }
-
-      h2 {
-        margin-bottom: 16px;
-        font-size: clamp(1.9rem, 4vw, 3.2rem);
-        line-height: 1.05;
-        letter-spacing: 0;
-      }
-
-      .section-copy {
-        color: var(--muted);
-        font-size: 1.04rem;
-      }
-
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .fact {
-        min-height: 112px;
-        padding: 18px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--panel);
-      }
-
-      .fact strong {
-        display: block;
-        font-size: clamp(1.55rem, 3vw, 2.35rem);
-        line-height: 1;
-      }
-
-      .fact span {
-        display: block;
-        margin-top: 8px;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .source-section {
-        background: #f4f7f5;
-      }
-
-      .source-intro {
-        display: grid;
-        grid-template-columns: minmax(0, 0.7fr) minmax(320px, 1.3fr);
-        gap: 36px;
-        align-items: end;
-        margin-bottom: 30px;
-      }
-
-      .source-intro h2,
-      .source-intro p {
-        margin-bottom: 0;
-      }
-
-      .source-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .source-card {
-        --source-color: var(--accent);
-        display: flex;
-        min-width: 0;
-        min-height: 420px;
-        flex-direction: column;
-        padding: 22px;
-        border: 1px solid var(--line);
-        border-top: 4px solid var(--source-color);
-        border-radius: 6px;
-        background: #fff;
-      }
-
-      .source-card-header {
-        display: grid;
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 14px;
-        align-items: center;
-        margin-bottom: 18px;
-      }
-
-      .source-mark {
-        display: grid;
-        width: 64px;
-        height: 64px;
-        place-items: center;
+        gap: 6px;
         overflow: hidden;
-        border: 1px solid #d9ddda;
-        border-radius: 6px;
-        background: #f0f1ef;
+        border-radius: var(--radius);
       }
 
-      .source-mark img {
+      .montage-rows img {
         width: 100%;
-        height: 100%;
-        padding: 10px;
-        object-fit: contain;
+        height: clamp(72px, 8vw, 116px);
+        object-fit: cover;
+        object-position: left center;
       }
 
-      .source-mark.avatar img {
-        padding: 0;
+      .montage-rows img:nth-child(2) {
+        object-position: right center;
       }
 
-      .source-mark.tum {
-        background: #fff;
+      .montage figcaption {
+        margin-top: 0.7rem;
+        color: var(--plan-muted);
+        font-size: 0.88rem;
       }
 
-      .source-mark.tum img {
-        padding: 13px 7px;
-      }
-
-      .source-owner {
-        margin-bottom: 2px;
-        color: var(--muted);
-        font-size: 0.72rem;
-        font-weight: 700;
-        line-height: 1.3;
-        text-transform: uppercase;
-      }
-
-      .source-card h3 {
-        margin-bottom: 0;
-        font-size: 1.34rem;
-        line-height: 1.15;
-      }
-
-      .source-description {
-        flex: 1;
-        margin-bottom: 18px;
-        color: #414751;
-        font-size: 0.94rem;
-      }
-
-      .source-numbers {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        padding: 14px 0;
-        border-top: 1px solid var(--line);
+      /* ---------- Sections ---------- */
+      main > section {
+        padding-block: clamp(3rem, 2rem + 4vw, 5.25rem);
         border-bottom: 1px solid var(--line);
       }
 
-      .source-numbers strong,
-      .source-numbers span {
-        display: block;
+      main > section.tint {
+        background: var(--sunken);
       }
 
-      .source-numbers strong {
-        font-size: 1.2rem;
-        line-height: 1.1;
-      }
-
-      .source-numbers span {
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 0.76rem;
-        line-height: 1.25;
-      }
-
-      .source-asset {
-        min-height: 46px;
-        margin: 14px 0 12px;
-        color: var(--muted);
+      .kicker {
+        margin-bottom: 0.6rem;
+        color: var(--warm);
         font-size: 0.82rem;
-      }
-
-      .source-links {
-        display: flex;
-        gap: 18px;
-        margin-top: auto;
-        font-size: 0.88rem;
         font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
       }
 
-      .image-strip {
+      .prose {
+        max-width: var(--measure);
+        margin-top: 1.1rem;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+
+      .prose + .prose {
+        margin-top: 0.9rem;
+      }
+
+      .prose strong {
+        color: var(--ink);
+      }
+
+      .prose code {
+        font-family: var(--mono);
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+      }
+
+      .split > *,
+      .steps > li > *,
+      .packet > *,
+      .tables > * {
+        min-width: 0;
+      }
+
+      .split {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(1.75rem, 1rem + 3vw, 4rem);
+        align-items: start;
       }
 
-      .image-strip.six {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+      .subhead {
+        margin-top: 2.25rem;
       }
 
+      /* ---------- Stats ---------- */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        margin: 0;
+        overflow: hidden;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+
+      .stats > div {
+        display: flex;
+        flex-direction: column-reverse;
+        padding: 1.15rem 1.25rem 1.2rem;
+        background: var(--surface);
+      }
+
+      .stats dt {
+        color: var(--muted);
+        font-size: 0.93rem;
+        line-height: 1.35;
+      }
+
+      .stats dd {
+        margin: 0 0 0.2rem;
+        font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.4rem);
+        font-weight: 750;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------- Figures ---------- */
       figure {
         margin: 0;
       }
 
-      figure img {
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
+      .panel {
+        padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+        background: #ffffff;
         border: 1px solid var(--line);
-        border-radius: 6px;
-        background: #fff;
+        border-radius: var(--radius);
       }
 
-      .wide-img img {
-        aspect-ratio: 3 / 2;
+      .panel img {
+        width: 100%;
+      }
+
+      .panel figcaption {
+        color: #535b68;
       }
 
       figcaption {
-        margin-top: 8px;
+        margin-top: 0.7rem;
         color: var(--muted);
-        font-size: 0.86rem;
-        text-align: center;
+        font-size: 0.92rem;
+        line-height: 1.5;
       }
 
-      .download {
-        padding: 18px;
-        overflow-x: auto;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #111418;
-        color: #eef1f2;
-      }
-
-      code,
-      pre {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-      }
-
-      pre {
-        margin: 0;
-        font-size: 0.94rem;
-      }
-
-      .finding-section {
-        background: #0f3e49;
-        color: #f4f8f7;
-      }
-
-      .finding-intro {
+      .steps {
         display: grid;
-        grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1.28fr);
-        gap: 36px;
-        align-items: end;
-        margin-bottom: 30px;
+        gap: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+        margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
       }
 
-      .finding-intro h2,
-      .finding-intro p {
-        margin-bottom: 0;
+      .steps > li {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(1.25rem, 1rem + 2vw, 3rem);
+        align-items: center;
+        counter-increment: step;
       }
 
-      .finding-intro p {
-        color: #cbdcdd;
+      .steps h3::before {
+        content: counter(step, decimal-leading-zero);
+        display: block;
+        margin-bottom: 0.55rem;
+        color: var(--warm);
+        font-family: var(--mono);
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
       }
 
-      .finding-grid {
+      .steps h3 {
+        font-size: 1.4rem;
+      }
+
+      .steps p {
+        margin-top: 0.7rem;
+        color: var(--muted);
+      }
+
+      .maps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.9rem;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .maps.six {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .maps img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: contain;
+        background: #000000;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        image-rendering: pixelated;
+      }
+
+      .maps figcaption {
+        margin-top: 0.5rem;
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .maps figcaption span {
+        display: block;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .packet {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+        gap: 1.25rem;
+        align-items: start;
+        margin-top: 1.75rem;
+      }
+
+      .packet .maps {
+        margin-top: 0;
+      }
+
+      .packet .rgb img {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+
+      /* ---------- Cards ---------- */
+      .cards {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
+        gap: 1rem;
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
       }
 
-      .finding {
-        padding: 22px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.07);
+      .card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 1.25rem 1.3rem 1.3rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
       }
 
-      .finding strong {
-        display: block;
-        margin-bottom: 10px;
-        color: #ffd2b6;
-        font-size: clamp(1.45rem, 3vw, 2.2rem);
-        line-height: 1;
+      .source {
+        border-top: 4px solid var(--source-color, var(--accent));
       }
 
-      .finding p {
-        margin-bottom: 0;
-        color: #e0ebeb;
+      .source-head {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
       }
 
-      .citation-section {
-        background: #f4f7f5;
-      }
-
-      .citation-layout {
+      .source-mark {
         display: grid;
-        grid-template-columns: minmax(0, 0.7fr) minmax(420px, 1.3fr);
-        gap: 32px;
+        place-items: center;
+        flex: none;
+        width: 2.9rem;
+        height: 2.9rem;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+      }
+
+      .source-mark img {
+        width: 72%;
+        height: 72%;
+        object-fit: contain;
+      }
+
+      .source-mark.fill img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .source-owner {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .held-out {
+        margin-left: auto;
+        padding: 0.15rem 0.5rem;
+        border: 1px solid var(--warm);
+        border-radius: 999px;
+        color: var(--warm);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .card p {
+        margin-top: 0.85rem;
+        color: var(--muted);
+        font-size: 0.97rem;
+        line-height: 1.55;
+      }
+
+      .card .source-owner {
+        margin-top: 0;
+        font-size: 0.82rem;
+        line-height: 1.3;
+      }
+
+      .source-numbers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin: 1rem 0 0;
+        padding: 0.85rem 0;
+        border-block: 1px solid var(--line);
+      }
+
+      .source-numbers div {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+
+      .source-numbers dt {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .source-numbers dd {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .card .asset strong {
+        color: var(--ink);
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.1rem;
+        margin: auto 0 0;
+        padding: 1rem 0 0;
+        list-style: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      .links a {
+        display: inline-block;
+        padding-block: 0.3rem;
+      }
+
+      .facts-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .facts-row li {
+        padding: 1rem 1.15rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        color: var(--muted);
+        font-size: 0.97rem;
+        line-height: 1.5;
+      }
+
+      .facts-row strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: var(--ink);
+        font-size: 1.02rem;
+      }
+
+      /* ---------- Methods ---------- */
+      .groups {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .groups .card h3 {
+        font-size: 1.05rem;
+      }
+
+      .groups .card ul {
+        margin: 0.7rem 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 0.97rem;
+      }
+
+      .groups .card ul li + li {
+        margin-top: 0.2rem;
+      }
+
+      .card .count {
+        margin: 0 0 0.3rem;
+        color: var(--warm);
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      dl.defs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1rem 0 0;
+      }
+
+      dl.defs > div {
+        padding: 1rem 1.15rem;
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        border-radius: 0 var(--radius) var(--radius) 0;
+      }
+
+      dl.defs dt {
+        font-weight: 700;
+      }
+
+      dl.defs dd {
+        margin: 0.3rem 0 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+        line-height: 1.5;
+      }
+
+      /* ---------- Results ---------- */
+      .findings {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .finding .figure-number {
+        margin: 0;
+        color: var(--accent);
+        font-size: clamp(2.1rem, 1.5rem + 2vw, 2.9rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .finding .figure-label {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.35;
+      }
+
+      .finding h3 {
+        margin-top: 0.9rem;
+      }
+
+      .tables {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 2rem;
         align-items: start;
       }
 
-      .citation-card {
-        overflow: hidden;
-        border: 1px solid #282d31;
-        border-radius: 8px;
-        background: #111418;
-        color: #eef1f2;
+      .table-wrap {
+        overflow-x: auto;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
       }
 
-      .citation-toolbar {
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.97rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      caption {
+        padding: 1rem 1.15rem 0.85rem;
+        color: var(--ink);
+        font-weight: 700;
+        text-align: left;
+        caption-side: top;
+      }
+
+      caption span {
+        display: block;
+        margin-top: 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 400;
+        line-height: 1.45;
+      }
+
+      th,
+      td {
+        padding: 0.6rem 1.15rem;
+        border-top: 1px solid var(--line);
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+
+      thead th {
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 650;
+        letter-spacing: 0.03em;
+      }
+
+      tbody th {
+        font-weight: 600;
+      }
+
+      tr.best td,
+      tr.best th {
+        background: rgba(10, 92, 115, 0.1);
+      }
+
+      td .tag {
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 400;
+      }
+
+      .caveats {
+        margin-top: 2rem;
+        padding: 1.4rem 1.5rem 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--warm);
+        border-radius: var(--radius);
+      }
+
+      .caveats ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem 2.25rem;
+        margin: 0.9rem 0 0;
+        padding-left: 1.15rem;
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.55;
+      }
+
+      /* ---------- Download and citation ---------- */
+      .code {
+        margin-top: 1.25rem;
+        overflow: hidden;
+        background: #0d1720;
+        border: 1px solid #25323e;
+        border-radius: var(--radius);
+        color: #e6edf3;
+      }
+
+      .code-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        padding: 10px 12px 10px 18px;
-        border-bottom: 1px solid #343b40;
-        color: #aeb9bb;
-        font-size: 0.82rem;
-        font-weight: 700;
+        gap: 1rem;
+        padding: 0.5rem 0.6rem 0.5rem 1rem;
+        border-bottom: 1px solid #25323e;
+        color: #a9bac6;
+        font-size: 0.84rem;
+        font-weight: 650;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
       }
 
       .copy-button {
-        min-height: 36px;
-        padding: 7px 12px;
-        border: 1px solid #586267;
-        border-radius: 5px;
-        color: #fff;
-        background: #283137;
+        min-height: 2.5rem;
+        padding: 0.4rem 0.85rem;
+        background: #e6edf3;
+        border: 0;
+        border-radius: 7px;
+        color: #0d1720;
         font: inherit;
-        cursor: pointer;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0;
         text-transform: none;
+        cursor: pointer;
       }
 
       .copy-button:hover {
-        background: #344149;
+        background: #ffffff;
       }
 
-      .copy-button:focus-visible {
-        outline: 3px solid #81c6d5;
-        outline-offset: 2px;
+      .code :focus-visible {
+        outline-color: #ffd21e;
       }
 
-      .citation-card pre {
-        padding: 20px;
+      pre {
+        margin: 0;
+        padding: 1rem;
         overflow-x: auto;
-        line-height: 1.55;
+        font-family: var(--mono);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        tab-size: 2;
       }
 
-      .citation-note {
-        min-height: 1.4em;
-        margin: 10px 0 0;
+      pre code {
+        font-family: inherit;
+      }
+
+      pre.wrap-lines {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .bib-line {
+        display: block;
+      }
+
+      .bib-line.field {
+        padding-left: 14ch;
+        text-indent: -14ch;
+      }
+
+      .copy-status {
+        min-height: 1.5rem;
+        margin-top: 0.5rem;
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: 0.9rem;
       }
 
-      .two-col {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 24px;
+      .after-code {
+        margin-top: 0.5rem;
       }
 
       .note {
-        padding: 18px;
-        border-left: 4px solid var(--accent-2);
-        background: #fff8f2;
+        padding: 1.3rem 1.4rem 1.4rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
       }
 
-      .rights {
-        background: #f7f5ef;
+      .note + .note,
+      .note.spaced {
+        margin-top: 1rem;
       }
 
-      .rights-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
-        gap: 32px;
-        align-items: start;
-      }
-
-      .rights-copy {
+      .note p {
+        margin-top: 0.6rem;
         color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.55;
       }
 
+      .rights p {
+        max-width: var(--measure);
+        margin-top: 0.9rem;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
 
       footer {
-        padding: 32px 0;
+        padding-block: 2rem 2.75rem;
         color: var(--muted);
-        border-top: 1px solid var(--line);
+        font-size: 0.92rem;
       }
 
-      footer p {
-        margin-bottom: 8px;
+      footer p + p {
+        margin-top: 0.3rem;
       }
 
-      @media (max-width: 820px) {
-        .hero {
-          min-height: 78vh;
+      /* ---------- Dark scheme adjustments ---------- */
+      @media (prefers-color-scheme: dark) {
+        tr.best td,
+        tr.best th {
+          background: rgba(116, 200, 223, 0.13);
         }
+      }
 
-        .hero::before {
-          background:
-            linear-gradient(90deg, rgba(4, 7, 9, 0.9) 0%, rgba(4, 7, 9, 0.66) 100%),
-            linear-gradient(180deg, rgba(4, 7, 9, 0.12) 0%, rgba(4, 7, 9, 0.82) 100%);
-        }
-
-        .hero-inner {
-          padding-top: 72px;
-        }
-
-        .lead-row,
-        .visual-intro,
-        .visual-step,
-        .source-intro,
-        .finding-intro,
-        .citation-layout,
-        .two-col,
-        .rights-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .source-grid {
+      /* ---------- Responsive ---------- */
+      @media (max-width: 62rem) {
+        .cards,
+        .findings,
+        .groups {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .finding-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .facts {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .image-strip,
-        .image-strip.six {
+        .maps.six {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
+        .tables {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
-      @media (max-width: 520px) {
-        .facts,
-        .image-strip,
-        .image-strip.six {
+      @media (max-width: 48rem) {
+        body {
+          font-size: 1rem;
+        }
+
+        .split,
+        .steps > li,
+        .packet {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cards,
+        .findings,
+        .facts-row,
+        dl.defs,
+        .caveats ul {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .maps {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .source-grid {
-          grid-template-columns: 1fr;
+        .brand span {
+          display: none;
         }
 
-        .source-card {
-          min-height: 0;
+        .topbar .wrap {
+          gap: 0.5rem;
         }
 
-        section {
-          padding: 48px 0;
+        .topbar nav a {
+          padding: 0.55rem 0.45rem;
+          font-size: 0.9rem;
+        }
+
+        th,
+        td {
+          padding-inline: 0.8rem;
+        }
+
+        pre {
+          font-size: 0.84rem;
+        }
+
+        .bib-line.field {
+          padding-left: 4ch;
+          text-indent: -4ch;
+        }
+      }
+
+      @media (max-width: 30rem) {
+        .groups {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .maps.six {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero .button {
+          flex: 1 1 100%;
+          justify-content: center;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .hero-reel-track {
-          animation: none;
-          transform: translateX(-12%);
+        html {
+          scroll-behavior: auto;
         }
 
-        .hero-reel-row.reverse .hero-reel-track {
-          transform: translateX(-34%);
+        .button {
+          transition: none;
+        }
+
+        .button:hover {
+          transform: none;
+        }
+      }
+
+      @media print {
+        .topbar,
+        .skip-link,
+        .copy-button {
+          display: none;
+        }
+
+        .hero {
+          background: none;
+          color: #000000;
+        }
+
+        .hero a,
+        .hero-title,
+        .lede,
+        .affiliation,
+        .chip {
+          color: #000000;
         }
       }
     </style>
   </head>
   <body>
-    <header class="hero">
-      <div class="hero-reel" aria-hidden="true">
-        <div class="hero-reel-row">
-          <div class="hero-reel-track">
-            <img src="docs/assets/readme/hero_rgb_row_1.jpg" alt="">
-            <img src="docs/assets/readme/hero_rgb_row_1.jpg" alt="">
-          </div>
-        </div>
-        <div class="hero-reel-row reverse">
-          <div class="hero-reel-track">
-            <img src="docs/assets/readme/hero_rgb_row_2.jpg" alt="">
-            <img src="docs/assets/readme/hero_rgb_row_2.jpg" alt="">
-          </div>
-        </div>
-        <div class="hero-reel-row">
-          <div class="hero-reel-track">
-            <img src="docs/assets/readme/hero_rgb_row_3.jpg" alt="">
-            <img src="docs/assets/readme/hero_rgb_row_3.jpg" alt="">
-          </div>
-        </div>
-        <div class="hero-reel-row reverse">
-          <div class="hero-reel-track">
-            <img src="docs/assets/readme/hero_rgb_row_4.jpg" alt="">
-            <img src="docs/assets/readme/hero_rgb_row_4.jpg" alt="">
-          </div>
-        </div>
-        <div class="hero-reel-row">
-          <div class="hero-reel-track">
-            <img src="docs/assets/readme/hero_rgb_row_5.jpg" alt="">
-            <img src="docs/assets/readme/hero_rgb_row_5.jpg" alt="">
-          </div>
-        </div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="FlatLands, back to top">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M1.5 12.5h8v8M9.5 1.5v6.5h11" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span>FlatLands</span>
+        </a>
+        <nav aria-label="Page sections">
+          <ul>
+            <li><a href="#task">Task</a></li>
+            <li><a href="#dataset">Dataset</a></li>
+            <li><a href="#benchmark">Benchmark</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#citation">Cite</a></li>
+          </ul>
+        </nav>
       </div>
-      <div class="hero-inner">
-        <div class="hero-main">
-          <p class="eyebrow">Generative Floormap Completion &middot; Computer Vision for Robotics</p>
-          <h1>FlatLands</h1>
-          <p class="hero-authors" aria-label="Authors">
-            <a href="https://1ssb.github.io/" target="_blank" rel="noreferrer">Subhransu S. Bhattacharjee</a><sup>*</sup>
-            <span aria-hidden="true">/</span>
-            <a href="https://sites.google.com/view/djcampbell" target="_blank" rel="noreferrer">Dylan Campbell</a>
-            <span aria-hidden="true">/</span>
-            <a href="https://rahulsho.me/" target="_blank" rel="noreferrer">Rahul Shome</a>
-          </p>
-          <p class="hero-correspondence">
-            <sup>*</sup>Corresponding author &middot; <a href="mailto:Subhransu.Bhattacharjee@anu.edu.au">Subhransu.Bhattacharjee@anu.edu.au</a>
-          </p>
-          <p class="hero-copy">
-            A camera sees only a sliver of the floor. FlatLands asks what the
-            room beyond it could look like—and where a robot should remain
-            uncertain.
-          </p>
-          <nav class="actions" aria-label="Primary links">
-            <a class="button huggingface" href="https://huggingface.co/datasets/Rudra1ssb/FlatLands">
-              <img src="docs/assets/readme/brands/huggingface.svg" alt="" aria-hidden="true">
-              <span>Download Dataset</span>
-            </a>
-            <a class="button arxiv" href="https://arxiv.org/abs/2603.16016">
-              <img src="docs/assets/readme/brands/arxiv.svg" alt="" aria-hidden="true">
-              <span>Read Paper</span>
-            </a>
-            <a class="button github" href="https://github.com/1ssb/Flat_Lands">
-              <img src="docs/assets/readme/brands/github.svg" alt="" aria-hidden="true">
-              <span>GitHub</span>
-            </a>
-          </nav>
-        </div>
+    </div>
+
+    <header class="hero" id="top">
+      <div class="wrap">
+        <ul class="chips" aria-label="About this work">
+          <li><a class="chip venue" href="https://openreview.net/forum?id=pD4CdKsQoc"><img class="or-icon" src="docs/assets/readme/brands/openreview.png" alt="" width="24" height="24"><span>ICLR 2027<span class="sr"> paper on OpenReview</span></span></a></li>
+          <li class="chip">Dataset and benchmark</li>
+          <li class="chip">Computer vision for robotics</li>
+        </ul>
+        <h1>FlatLands</h1>
+        <p class="hero-title">Indoor floormap completion from a single egocentric view</p>
+        <ul class="authors" aria-label="Authors">
+          <li><a href="https://1ssb.github.io/" target="_blank" rel="noreferrer">Subhransu S. Bhattacharjee</a><sup>*</sup></li>
+          <li><a href="https://sites.google.com/view/djcampbell" target="_blank" rel="noreferrer">Dylan Campbell</a></li>
+          <li><a href="https://rahulsho.me/" target="_blank" rel="noreferrer">Rahul Shome</a></li>
+        </ul>
+        <p class="affiliation">
+          School of Computing, The Australian National University &middot;
+          <sup>*</sup>Corresponding author:
+          <a href="mailto:Subhransu.Bhattacharjee@anu.edu.au">Subhransu.Bhattacharjee@anu.edu.au</a>
+        </p>
+        <p class="lede">
+          A camera sees only a sliver of the floor. FlatLands asks what the
+          room beyond it could look like, and measures how well a method
+          represents the layouts that one view cannot rule out.
+        </p>
+        <nav class="actions" aria-label="Primary links">
+          <a class="button huggingface" href="https://huggingface.co/datasets/Rudra1ssb/FlatLands">
+            <img src="docs/assets/readme/brands/huggingface.svg" alt="" width="24" height="24">
+            <span>Download Dataset</span>
+          </a>
+          <a class="button arxiv" href="https://arxiv.org/abs/2603.16016">
+            <img src="docs/assets/readme/brands/arxiv.svg" alt="" width="24" height="24">
+            <span>Read Paper</span>
+          </a>
+          <a class="button openreview" href="https://openreview.net/forum?id=pD4CdKsQoc">
+            <img class="or-icon" src="docs/assets/readme/brands/openreview.png" alt="" width="24" height="24">
+            <span>OpenReview</span>
+          </a>
+          <a class="button github" href="https://github.com/1ssb/Flat_Lands">
+            <img src="docs/assets/readme/brands/github.svg" alt="" width="24" height="24">
+            <span>GitHub</span>
+          </a>
+        </nav>
+        <figure class="montage">
+          <div class="montage-rows">
+            <img src="docs/assets/readme/hero_rgb_row_1.jpg" alt="A strip of egocentric indoor photographs: a bedroom, a dining room, a corridor, offices and shelves." width="2816" height="256">
+            <img src="docs/assets/readme/hero_rgb_row_2.jpg" alt="" width="2816" height="256">
+            <img src="docs/assets/readme/hero_rgb_row_3.jpg" alt="" width="2816" height="256">
+          </div>
+          <figcaption>Egocentric indoor views. Each one shows only part of the floor.</figcaption>
+        </figure>
       </div>
     </header>
 
-    <main>
-      <section>
-        <div class="section-inner lead-row">
+    <main id="main">
+      <section id="overview">
+        <div class="wrap split">
           <div>
+            <p class="kicker">Overview</p>
             <h2>One view is not one world</h2>
-            <p class="section-copy">
-              A single RGB frame reveals a narrow, occluded slice of traversable
-              space. Several unseen layouts may explain exactly the same
-              evidence, so a useful mapping system must preserve what it knows
-              and represent what it cannot know from that view alone.
+            <p class="prose">
+              A single egocentric image typically captures only a small portion
+              of the floor, yet indoor navigation is better served by a complete
+              metric map of where a robot can go. Several unseen layouts can
+              fit the same image: a doorway behind furniture may or may not
+              exist, and each case implies a different route.
+            </p>
+            <p class="prose">
+              FlatLands is a dataset and benchmark for this problem in metric
+              bird's-eye view (BEV). It gives every method the same evidence
+              and judges completions three ways: as single maps, as sets of
+              plausible maps, and by the routes they support in offline
+              planning.
             </p>
           </div>
-          <div class="facts">
-            <div class="fact"><strong>270,575</strong><span>observations</span></div>
-            <div class="fact"><strong>17,656</strong><span>real metric indoor scenes</span></div>
-            <div class="fact"><strong>6</strong><span>source datasets</span></div>
-          </div>
+          <dl class="stats">
+            <div><dt>observations</dt><dd>270,575</dd></div>
+            <div><dt>scene records</dt><dd>17,656</dd></div>
+            <div><dt>metric 3D source datasets</dt><dd>6</dd></div>
+            <div><dt>methods compared</dt><dd>11</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section class="visual-story" id="construction">
-        <div class="section-inner">
-          <header class="visual-intro">
-            <h2>From one view to a spatial belief</h2>
-            <p>
-              FlatLands separates perception from completion: first recover the
-              visible floor in metric bird's-eye view, then model a distribution
-              over the space beyond the camera frustum.
-            </p>
-          </header>
-
-          <article class="visual-step">
-            <div class="visual-copy">
-              <p class="visual-index">01 / Observe</p>
-              <h3>Anchor the evidence in metric space</h3>
-              <p>
-                A virtual camera is placed at a physically valid pose in a
-                reconstructed real scene. Visibility and ray occlusion determine
-                exactly which floor cells the view supports in an aligned BEV grid.
-              </p>
-            </div>
-            <figure class="visual-figure">
-              <img src="docs/assets/readme/observation_synthesis.png" alt="Virtual camera observation synthesis from a reconstructed indoor scene to aligned BEV maps">
-              <figcaption>Paper Figure 2b: offline observation synthesis used to construct FlatLands.</figcaption>
-            </figure>
-          </article>
-
-          <article class="visual-step">
-            <div class="visual-copy">
-              <p class="visual-index">02 / Complete</p>
-              <h3>Sample the unseen without rewriting the seen</h3>
-              <p>
-                At inference, one RGB frame yields depth and floor estimates,
-                which are projected into observed BEV evidence. A conditional
-                generator samples possible layouts while observed labels remain
-                hard-clamped.
-              </p>
-            </div>
-            <figure class="visual-figure">
-              <img src="docs/assets/readme/process_pipeline.png" alt="FlatLands pipeline from RGB input through depth and segmentation to BEV completion samples">
-              <figcaption>Paper Figure 1: the complete RGB-to-floormap process.</figcaption>
-            </figure>
-          </article>
-        </div>
-      </section>
-
-      <section class="source-section" id="sources">
-        <div class="section-inner">
-          <div class="source-intro">
-            <h2>Built from six real-world sources</h2>
-            <p class="section-copy">
-              The benchmark harmonizes distinct buildings, sensors, capture
-              systems, and architectural styles into one metric BEV task.
-              ScanNet++ is never seen during training and serves as the
-              out-of-distribution test.
-            </p>
-          </div>
-
-          <div class="source-grid">
-            <article class="source-card" style="--source-color: #0065bd">
-              <header class="source-card-header">
-                <div class="source-mark tum">
-                  <img src="docs/assets/readme/sources/3rscan-tum.svg" alt="Technical University of Munich">
-                </div>
-                <div>
-                  <p class="source-owner">TUM + Google</p>
-                  <h3>3RScan</h3>
-                </div>
-              </header>
-              <p class="source-description">
-                Multi-session RGB-D reconstructions of naturally changing
-                indoor environments, with aligned textured meshes and
-                consistent instance-level semantic annotations across rescans.
-              </p>
-              <div class="source-numbers">
-                <div><strong>1,291</strong><span>FlatLands scenes</span></div>
-                <div><strong>18,216</strong><span>retained observations</span></div>
-              </div>
-              <p class="source-asset"><strong>FlatLands input:</strong> OBJ meshes with semantic floor labels.</p>
-              <div class="source-links">
-                <a href="https://waldjohannau.github.io/RIO/" target="_blank" rel="noreferrer">Project site</a>
-                <a href="https://waldjohannau.github.io/RIO/#download" target="_blank" rel="noreferrer">Terms</a>
-              </div>
-            </article>
-
-            <article class="source-card" style="--source-color: #222222">
-              <header class="source-card-header">
-                <div class="source-mark avatar">
-                  <img src="docs/assets/readme/sources/arkitscenes-apple.jpg" alt="Apple">
-                </div>
-                <div>
-                  <p class="source-owner">Apple</p>
-                  <h3>ARKitScenes</h3>
-                </div>
-              </header>
-              <p class="source-description">
-                Real-world mobile RGB-D captures collected with Apple LiDAR,
-                including camera poses, surface reconstructions, registered
-                depth, and labeled 3D furniture bounding boxes.
-              </p>
-              <div class="source-numbers">
-                <div><strong>4,803</strong><span>FlatLands scenes</span></div>
-                <div><strong>40,282</strong><span>retained observations</span></div>
-              </div>
-              <p class="source-asset"><strong>FlatLands input:</strong> PLY meshes with height-based floor extraction.</p>
-              <div class="source-links">
-                <a href="https://machinelearning.apple.com/research/arkitscenes" target="_blank" rel="noreferrer">Project site</a>
-                <a href="https://github.com/apple/ARKitScenes/blob/main/LICENSE" target="_blank" rel="noreferrer">Terms</a>
-              </div>
-            </article>
-
-            <article class="source-card" style="--source-color: #ff3158">
-              <header class="source-card-header">
-                <div class="source-mark">
-                  <img src="docs/assets/readme/sources/matterport.svg" alt="Matterport">
-                </div>
-                <div>
-                  <p class="source-owner">Matterport + Academic Partners</p>
-                  <h3>Matterport3D</h3>
-                </div>
-              </header>
-              <p class="source-description">
-                Building-scale RGB-D panoramas with globally aligned surface
-                reconstructions, camera poses, and detailed 2D and 3D semantic
-                segmentations across diverse real interiors.
-              </p>
-              <div class="source-numbers">
-                <div><strong>2,101</strong><span>FlatLands scenes</span></div>
-                <div><strong>38,004</strong><span>retained observations</span></div>
-              </div>
-              <p class="source-asset"><strong>FlatLands input:</strong> PLY meshes with semantic floor labels.</p>
-              <div class="source-links">
-                <a href="https://niessner.github.io/Matterport/" target="_blank" rel="noreferrer">Project site</a>
-                <a href="https://niessner.github.io/Matterport/#download" target="_blank" rel="noreferrer">Terms</a>
-              </div>
-            </article>
-
-            <article class="source-card" style="--source-color: #9fb32b">
-              <header class="source-card-header">
-                <div class="source-mark avatar">
-                  <img src="docs/assets/readme/sources/scannet.png" alt="ScanNet">
-                </div>
-                <div>
-                  <p class="source-owner">TUM + Stanford + Princeton</p>
-                  <h3>ScanNet</h3>
-                </div>
-              </header>
-              <p class="source-description">
-                A large RGB-D video corpus of indoor scans with recovered 3D
-                camera poses, reconstructed surfaces, and instance-level
-                semantic segmentations for scene understanding.
-              </p>
-              <div class="source-numbers">
-                <div><strong>1,508</strong><span>FlatLands scenes</span></div>
-                <div><strong>24,763</strong><span>retained observations</span></div>
-              </div>
-              <p class="source-asset"><strong>FlatLands input:</strong> PLY meshes with semantic floor labels.</p>
-              <div class="source-links">
-                <a href="https://github.com/ScanNet/ScanNet" target="_blank" rel="noreferrer">Project site</a>
-                <a href="https://kaldir.vc.cit.tum.de/scannet/ScanNet_TOS.pdf" target="_blank" rel="noreferrer">Terms</a>
-              </div>
-            </article>
-
-            <article class="source-card" style="--source-color: #1d68f2">
-              <header class="source-card-header">
-                <div class="source-mark avatar">
-                  <img src="docs/assets/readme/sources/zind-zillow.png" alt="Zillow">
-                </div>
-                <div>
-                  <p class="source-owner">Zillow</p>
-                  <h3>ZInD</h3>
-                </div>
-              </header>
-              <p class="source-description">
-                Panoramas from real unfurnished homes with annotated room
-                layouts, doors, windows, openings, 3D camera poses, and final
-                2D floor plans produced through a human-in-the-loop pipeline.
-              </p>
-              <div class="source-numbers">
-                <div><strong>7,026</strong><span>FlatLands scenes</span></div>
-                <div><strong>133,096</strong><span>retained observations</span></div>
-              </div>
-              <p class="source-asset"><strong>FlatLands input:</strong> Panoramas with metrically calibrated floor geometry.</p>
-              <div class="source-links">
-                <a href="https://github.com/zillow/zind" target="_blank" rel="noreferrer">Project site</a>
-                <a href="https://bridgedataoutput.com/zillowterms" target="_blank" rel="noreferrer">Terms</a>
-              </div>
-            </article>
-
-            <article class="source-card" style="--source-color: #9b59c8">
-              <header class="source-card-header">
-                <div class="source-mark avatar">
-                  <img src="docs/assets/readme/sources/scannetpp.png" alt="ScanNet++">
-                </div>
-                <div>
-                  <p class="source-owner">TUM</p>
-                  <h3>ScanNet++</h3>
-                </div>
-              </header>
-              <p class="source-description">
-                High-fidelity indoor reconstructions coupling sub-millimeter
-                laser scans, registered DSLR imagery, iPhone RGB-D streams,
-                and long-tail semantic annotations.
-              </p>
-              <div class="source-numbers">
-                <div><strong>927</strong><span>FlatLands scenes</span></div>
-                <div><strong>16,214</strong><span>retained observations</span></div>
-              </div>
-              <p class="source-asset"><strong>FlatLands input:</strong> PLY meshes; held out entirely for OOD testing.</p>
-              <div class="source-links">
-                <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/" target="_blank" rel="noreferrer">Project site</a>
-                <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf" target="_blank" rel="noreferrer">Terms</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-inner">
-          <h2>What one training example contains</h2>
-          <p class="section-copy">
-            Every observation keeps the input evidence, completion region,
-            full target, valid workspace, and provenance aligned cell by cell.
-            Evaluation is restricted to cells that are both valid and unobserved.
+      <section class="tint" id="task">
+        <div class="wrap">
+          <p class="kicker">Task</p>
+          <h2>Complete the floor the camera cannot see</h2>
+          <p class="prose">
+            A floormap is a binary map of floor support on a camera-aligned
+            ground-plane grid: 256&times;256 cells covering 10&times;10&nbsp;m.
+            A method receives the observed floor and a mask of unobserved
+            cells. It predicts floor labels for the unobserved cells, and the
+            observed labels stay as given.
           </p>
-          <div class="image-strip">
-            <figure class="wide-img">
-              <img src="docs/assets/readme/packet_rgb.png" alt="Egocentric RGB input">
-              <figcaption>RGB context</figcaption>
+
+          <ol class="steps">
+            <li>
+              <div>
+                <h3>Anchor the evidence in metric space</h3>
+                <p>
+                  A virtual camera is placed at a valid pose on the floor of a
+                  reconstructed real scene. Field-of-view and ray-occlusion
+                  tests decide which floor cells that view supports in the
+                  aligned BEV grid.
+                </p>
+              </div>
+              <figure class="panel">
+                <img src="docs/assets/readme/observation_synthesis.png" alt="A camera placed in a reconstructed indoor scene, with the four aligned bird's-eye-view maps derived from its view: complete floor, observed floor, unobserved mask and valid workspace. Three steps are labelled: back projection, rasterization and orthographic projection." width="827" height="573" loading="lazy" decoding="async">
+                <figcaption>Offline observation synthesis used to construct FlatLands.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div>
+                <h3>Fill the unseen without rewriting the seen</h3>
+                <p>
+                  From a real RGB frame, estimated depth and floor segmentation
+                  are projected into the same BEV evidence. A generative model
+                  then draws several completions, and a deterministic model
+                  predicts one. Observed labels are kept, so errors in the
+                  estimated observation stay in the completed map.
+                </p>
+              </div>
+              <figure class="panel">
+                <img src="docs/assets/readme/process_pipeline.png" alt="An RGB frame passes through depth estimation and floor segmentation, is projected to a bird's-eye-view observed-floor map and an unobserved mask, and a conditional model samples four completed floormaps." width="1320" height="387" loading="lazy" decoding="async">
+                <figcaption>
+                  The RGB-to-floormap process for a generative model. This
+                  diagram comes from an earlier version of the paper.
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="example">
+        <div class="wrap">
+          <p class="kicker">One observation</p>
+          <h2>Four aligned maps per observation</h2>
+          <p class="prose">
+            Each observation keeps the input evidence and its target aligned
+            cell by cell. The observed floor and the unobserved mask are the
+            input. The complete floor and the valid workspace are used only
+            for supervision and scoring, on cells that are both valid and
+            unobserved.
+          </p>
+          <div class="packet">
+            <figure class="rgb">
+              <img src="docs/assets/readme/packet_rgb.png" alt="Egocentric RGB photograph of an indoor scene." width="1752" height="1168" loading="lazy" decoding="async">
+              <figcaption>RGB context for the observation.</figcaption>
             </figure>
-            <figure>
-              <img src="docs/assets/readme/packet_observed_floor.png" alt="Observed floor map">
-              <figcaption>Observed floor</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/packet_unobserved.png" alt="Unobserved mask">
-              <figcaption>Unobserved mask</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/packet_floor_map.png" alt="Complete floor map">
-              <figcaption>Complete floor</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/packet_epistemic_mask.png" alt="Validity mask">
-              <figcaption>Validity mask</figcaption>
-            </figure>
+            <ul class="maps">
+              <li>
+                <figure>
+                  <img src="docs/assets/readme/packet_observed_floor.png" alt="Binary map of the floor observed from the camera." width="261" height="256" loading="lazy" decoding="async">
+                  <figcaption>Observed floor <span>input</span></figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="docs/assets/readme/packet_unobserved.png" alt="Binary mask of the cells the camera does not observe." width="256" height="256" loading="lazy" decoding="async">
+                  <figcaption>Unobserved mask <span>input</span></figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="docs/assets/readme/packet_floor_map.png" alt="Binary map of the complete floor." width="256" height="256" loading="lazy" decoding="async">
+                  <figcaption>Complete floor <span>target</span></figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="docs/assets/readme/packet_epistemic_mask.png" alt="Binary mask of the valid workspace." width="256" height="256" loading="lazy" decoding="async">
+                  <figcaption>Valid workspace <span>scoring</span></figcaption>
+                </figure>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section>
-        <div class="section-inner">
+      <section class="tint" id="ambiguity">
+        <div class="wrap">
+          <p class="kicker">Why sets matter</p>
           <h2>Ambiguity is the point</h2>
-          <p class="section-copy">
-            The four layouts below are real valid targets—not model samples.
-            They agree on the shared observation and disagree only where the
-            evidence permits different geometry. A calibrated model should
-            cover those alternatives and localize uncertainty to their boundaries.
+          <p class="prose">
+            The four layouts below are real ground-truth floormaps from
+            different scenes, not model samples. They agree on one shared
+            observation and differ only where it gives no evidence. A method
+            that returns one map cannot represent this. A set of completions
+            can.
           </p>
-          <div class="image-strip six">
-            <figure>
-              <img src="docs/assets/readme/inverse_observed.png" alt="Partial observed floor">
-              <figcaption>Observation</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/inverse_completion_1.png" alt="First valid ground-truth layout">
-              <figcaption>Valid layout 1</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/inverse_completion_2.png" alt="Second valid ground-truth layout">
-              <figcaption>Valid layout 2</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/inverse_completion_3.png" alt="Third valid ground-truth layout">
-              <figcaption>Valid layout 3</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/inverse_completion_4.png" alt="Fourth valid ground-truth layout">
-              <figcaption>Valid layout 4</figcaption>
-            </figure>
-            <figure>
-              <img src="docs/assets/readme/inverse_variance.png" alt="Per-cell disagreement between valid layouts">
-              <figcaption>Layout disagreement</figcaption>
-            </figure>
+          <ul class="maps six">
+            <li>
+              <figure>
+                <img src="docs/assets/readme/inverse_observed.png" alt="Binary map of the shared partial observation." width="256" height="256" loading="lazy" decoding="async">
+                <figcaption>Shared observation</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="docs/assets/readme/inverse_completion_1.png" alt="First valid ground-truth layout." width="256" height="256" loading="lazy" decoding="async">
+                <figcaption>Valid layout 1</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="docs/assets/readme/inverse_completion_2.png" alt="Second valid ground-truth layout." width="256" height="256" loading="lazy" decoding="async">
+                <figcaption>Valid layout 2</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="docs/assets/readme/inverse_completion_3.png" alt="Third valid ground-truth layout." width="256" height="256" loading="lazy" decoding="async">
+                <figcaption>Valid layout 3</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="docs/assets/readme/inverse_completion_4.png" alt="Fourth valid ground-truth layout." width="256" height="256" loading="lazy" decoding="async">
+                <figcaption>Valid layout 4</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="docs/assets/readme/inverse_variance.png" alt="Per-cell disagreement between the valid layouts." width="256" height="256" loading="lazy" decoding="async">
+                <figcaption>Layout disagreement</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="dataset">
+        <div class="wrap">
+          <p class="kicker">Dataset</p>
+          <h2>Built from six real-world sources</h2>
+          <p class="prose">
+            FlatLands brings distinct buildings, sensors and capture systems
+            into one metric BEV task. Five sources are used for training and
+            in-distribution testing. ScanNet++ is never seen during training
+            and serves as the out-of-distribution test.
+          </p>
+
+          <ul class="cards">
+            <li>
+              <article class="card source" style="--source-color: #1d68f2">
+                <div class="source-head">
+                  <div class="source-mark fill">
+                    <img src="docs/assets/readme/sources/zind-zillow.png" alt="Zillow" width="256" height="256" loading="lazy" decoding="async">
+                  </div>
+                  <div>
+                    <p class="source-owner">Zillow</p>
+                    <h3>ZInD</h3>
+                  </div>
+                </div>
+                <p>
+                  Panoramas from real unfurnished homes with annotated room
+                  layouts, doors, windows, openings, 3D camera poses, and final
+                  2D floor plans produced through a human-in-the-loop pipeline.
+                </p>
+                <dl class="source-numbers">
+                  <div><dt>FlatLands scenes</dt><dd>7,026</dd></div>
+                  <div><dt>retained observations</dt><dd>133,096</dd></div>
+                </dl>
+                <p class="asset"><strong>FlatLands input:</strong> Panoramas with metrically calibrated floor geometry.</p>
+                <ul class="links">
+                  <li><a href="https://github.com/zillow/zind" target="_blank" rel="noreferrer">Project site<span class="sr"> for ZInD</span></a></li>
+                  <li><a href="https://bridgedataoutput.com/zillowterms" target="_blank" rel="noreferrer">Terms<span class="sr"> for ZInD</span></a></li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card source" style="--source-color: #6e7681">
+                <div class="source-head">
+                  <div class="source-mark fill">
+                    <img src="docs/assets/readme/sources/arkitscenes-apple.jpg" alt="Apple" width="256" height="256" loading="lazy" decoding="async">
+                  </div>
+                  <div>
+                    <p class="source-owner">Apple</p>
+                    <h3>ARKitScenes</h3>
+                  </div>
+                </div>
+                <p>
+                  Real-world mobile RGB-D captures collected with Apple LiDAR,
+                  including camera poses, surface reconstructions, registered
+                  depth, and labeled 3D furniture bounding boxes.
+                </p>
+                <dl class="source-numbers">
+                  <div><dt>FlatLands scenes</dt><dd>4,803</dd></div>
+                  <div><dt>retained observations</dt><dd>40,282</dd></div>
+                </dl>
+                <p class="asset"><strong>FlatLands input:</strong> PLY meshes with height-based floor extraction.</p>
+                <ul class="links">
+                  <li><a href="https://machinelearning.apple.com/research/arkitscenes" target="_blank" rel="noreferrer">Project site<span class="sr"> for ARKitScenes</span></a></li>
+                  <li><a href="https://github.com/apple/ARKitScenes/blob/main/LICENSE" target="_blank" rel="noreferrer">Terms<span class="sr"> for ARKitScenes</span></a></li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card source" style="--source-color: #ff3158">
+                <div class="source-head">
+                  <div class="source-mark">
+                    <img src="docs/assets/readme/sources/matterport.svg" alt="Matterport" width="36" height="36" loading="lazy" decoding="async">
+                  </div>
+                  <div>
+                    <p class="source-owner">Matterport + Academic Partners</p>
+                    <h3>Matterport3D</h3>
+                  </div>
+                </div>
+                <p>
+                  Building-scale RGB-D panoramas with globally aligned surface
+                  reconstructions, camera poses, and detailed 2D and 3D semantic
+                  segmentations across diverse real interiors.
+                </p>
+                <dl class="source-numbers">
+                  <div><dt>FlatLands scenes</dt><dd>2,101</dd></div>
+                  <div><dt>retained observations</dt><dd>38,004</dd></div>
+                </dl>
+                <p class="asset"><strong>FlatLands input:</strong> PLY meshes with semantic floor labels.</p>
+                <ul class="links">
+                  <li><a href="https://niessner.github.io/Matterport/" target="_blank" rel="noreferrer">Project site<span class="sr"> for Matterport3D</span></a></li>
+                  <li><a href="https://niessner.github.io/Matterport/#download" target="_blank" rel="noreferrer">Terms<span class="sr"> for Matterport3D</span></a></li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card source" style="--source-color: #9fb32b">
+                <div class="source-head">
+                  <div class="source-mark fill">
+                    <img src="docs/assets/readme/sources/scannet.png" alt="ScanNet" width="420" height="420" loading="lazy" decoding="async">
+                  </div>
+                  <div>
+                    <p class="source-owner">TUM + Stanford + Princeton</p>
+                    <h3>ScanNet</h3>
+                  </div>
+                </div>
+                <p>
+                  A large RGB-D video corpus of indoor scans with recovered 3D
+                  camera poses, reconstructed surfaces, and instance-level
+                  semantic segmentations for scene understanding.
+                </p>
+                <dl class="source-numbers">
+                  <div><dt>FlatLands scenes</dt><dd>1,508</dd></div>
+                  <div><dt>retained observations</dt><dd>24,763</dd></div>
+                </dl>
+                <p class="asset"><strong>FlatLands input:</strong> PLY meshes with semantic floor labels.</p>
+                <ul class="links">
+                  <li><a href="https://github.com/ScanNet/ScanNet" target="_blank" rel="noreferrer">Project site<span class="sr"> for ScanNet</span></a></li>
+                  <li><a href="https://kaldir.vc.cit.tum.de/scannet/ScanNet_TOS.pdf" target="_blank" rel="noreferrer">Terms<span class="sr"> for ScanNet</span></a></li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card source" style="--source-color: #0065bd">
+                <div class="source-head">
+                  <div class="source-mark">
+                    <img src="docs/assets/readme/sources/3rscan-tum.svg" alt="Technical University of Munich" width="73" height="38" loading="lazy" decoding="async">
+                  </div>
+                  <div>
+                    <p class="source-owner">TUM + Google</p>
+                    <h3>3RScan</h3>
+                  </div>
+                </div>
+                <p>
+                  Multi-session RGB-D reconstructions of naturally changing
+                  indoor environments, with aligned textured meshes and
+                  consistent instance-level semantic annotations across rescans.
+                </p>
+                <dl class="source-numbers">
+                  <div><dt>FlatLands scenes</dt><dd>1,291</dd></div>
+                  <div><dt>retained observations</dt><dd>18,216</dd></div>
+                </dl>
+                <p class="asset"><strong>FlatLands input:</strong> OBJ meshes with semantic floor labels.</p>
+                <ul class="links">
+                  <li><a href="https://waldjohannau.github.io/RIO/" target="_blank" rel="noreferrer">Project site<span class="sr"> for 3RScan</span></a></li>
+                  <li><a href="https://waldjohannau.github.io/RIO/#download" target="_blank" rel="noreferrer">Terms<span class="sr"> for 3RScan</span></a></li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card source" style="--source-color: #9b59c8">
+                <div class="source-head">
+                  <div class="source-mark fill">
+                    <img src="docs/assets/readme/sources/scannetpp.png" alt="ScanNet++" width="420" height="420" loading="lazy" decoding="async">
+                  </div>
+                  <div>
+                    <p class="source-owner">TUM</p>
+                    <h3>ScanNet++</h3>
+                  </div>
+                  <span class="held-out">Held out</span>
+                </div>
+                <p>
+                  High-fidelity indoor reconstructions coupling sub-millimeter
+                  laser scans, registered DSLR imagery, iPhone RGB-D streams,
+                  and long-tail semantic annotations.
+                </p>
+                <dl class="source-numbers">
+                  <div><dt>FlatLands scenes</dt><dd>927</dd></div>
+                  <div><dt>retained observations</dt><dd>16,214</dd></div>
+                </dl>
+                <p class="asset"><strong>FlatLands input:</strong> PLY meshes; held out entirely for OOD testing.</p>
+                <ul class="links">
+                  <li><a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/" target="_blank" rel="noreferrer">Project site<span class="sr"> for ScanNet++</span></a></li>
+                  <li><a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf" target="_blank" rel="noreferrer">Terms<span class="sr"> for ScanNet++</span></a></li>
+                </ul>
+              </article>
+            </li>
+          </ul>
+
+          <ul class="facts-row">
+            <li>
+              <strong>Split by scene</strong>
+              215,342 training, 26,890 validation and 28,343 test
+              observations. Of the test observations, 16,214 come from
+              held-out ScanNet++.
+            </li>
+            <li>
+              <strong>Filtered for usable evidence</strong>
+              Of 423,743 initial observations, 391,024 pass curation, and
+              270,575 remain after requiring that at least 10% of the target
+              floor is observed.
+            </li>
+            <li>
+              <strong>Where the targets come from</strong>
+              Five sources use floor labels from reconstructed meshes. ZInD
+              targets, 49% of observations, are built from estimated panoramic
+              depth scaled by annotated room vertices.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tint" id="benchmark">
+        <div class="wrap">
+          <p class="kicker">Benchmark</p>
+          <h2>Same evidence for every method</h2>
+          <p class="prose">
+            Two tracks differ only in how the input maps are made. The
+            <strong>source-geometry track</strong> uses maps synthesized from
+            scene geometry, as in training. The <strong>RGB-to-BEV
+            track</strong> reuses the same trained weights, without
+            fine-tuning, on maps estimated from 1,000 real images with
+            pretrained Depth Pro and SegFormer models.
+          </p>
+
+          <ul class="groups">
+            <li>
+              <article class="card">
+                <p class="count">4 methods</p>
+                <h3>Training-free rules</h3>
+                <ul>
+                  <li>All-Obstacle</li>
+                  <li>All-Floor</li>
+                  <li>NN Propagation</li>
+                  <li>Uniform Random</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <p class="count">3 methods</p>
+                <h3>Deterministic networks</h3>
+                <ul>
+                  <li>U-Net</li>
+                  <li>PConv-UNet</li>
+                  <li>LaMa</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <p class="count">1 method</p>
+                <h3>Ensemble</h3>
+                <ul>
+                  <li>LaMa-Ensemble, four independently trained members</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <p class="count">3 methods</p>
+                <h3>Generative models</h3>
+                <ul>
+                  <li>Diffusion</li>
+                  <li>Flow Matching</li>
+                  <li>FM+XAttn, flow matching with cross-attention</li>
+                </ul>
+              </article>
+            </li>
+          </ul>
+
+          <h3 class="subhead">How completions are scored</h3>
+          <dl class="defs">
+            <div>
+              <dt>IoU and F1</dt>
+              <dd>Floor overlap between one completed map and the target, on valid unobserved cells. Higher is better.</dd>
+            </div>
+            <div>
+              <dt>UMR</dt>
+              <dd>Unobserved-region mismatch rate: the share of valid unobserved cells labelled wrongly. Lower is better.</dd>
+            </div>
+            <div>
+              <dt>MES</dt>
+              <dd>Masked energy score, a strictly proper score for a set of four completions. It combines distance to the target with how much the completions differ from one another. Lower is better.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="results">
+        <div class="wrap">
+          <p class="kicker">Results</p>
+          <h2>The most accurate single map is not the most useful one</h2>
+          <p class="prose">
+            Overlap and usefulness rank methods differently. The numbers here
+            are from the current manuscript,
+            <a href="https://arxiv.org/abs/2603.16016">arXiv:2603.16016</a>
+            (version 4).
+          </p>
+
+          <ul class="findings">
+            <li>
+              <article class="card finding">
+                <p class="figure-number">0.854</p>
+                <p class="figure-label">IoU from labelling every unseen cell as floor, held-out source</p>
+                <h3>Overlap rewards guessing floor</h3>
+                <p>
+                  That score is simply the share of evaluated cells that are
+                  floor. On 1,386 challenging cases with little visible floor
+                  and a non-floor majority, the same rule falls to 0.191 while
+                  U-Net keeps 0.468.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="card finding">
+                <p class="figure-number">3 of 3</p>
+                <p class="figure-label">generators that beat U-Net when scored as sets, on both splits</p>
+                <h3>Sets beat the best single map</h3>
+                <p>
+                  U-Net gives the most accurate single maps. Scored as sets of
+                  four with MES, every generator does better than U-Net in
+                  distribution and on the held-out source, and FM+XAttn is
+                  best. LaMa-Ensemble beats U-Net only in distribution.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="card finding">
+                <p class="figure-number">83%</p>
+                <p class="figure-label">Safe Success in offline planning over FM+XAttn samples</p>
+                <h3>Samples support safer offline planning</h3>
+                <p>
+                  This is an offline comparison on 4,000 point-goal tasks in
+                  500 RGB-to-BEV test scenes, with routes checked against
+                  ground-truth floor. It is not closed-loop robot navigation.
+                  U-Net's maps give 78%, and the same samples collapsed into
+                  one map give 80%. That last gap does not isolate sampling:
+                  the two planners differ in both which cells they admit and
+                  what those cells cost.
+                </p>
+              </article>
+            </li>
+          </ul>
+
+          <div class="tables">
+            <div class="table-wrap" role="region" aria-labelledby="table-single" tabindex="0">
+              <table>
+                <caption id="table-single">
+                  Single completed map: floor IoU
+                  <span>Source-geometry track. Higher is better. In-distribution values are means over the five training sources.</span>
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">In-distribution</th>
+                    <th scope="col">Held-out source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">All-Floor</th>
+                    <td>0.661</td>
+                    <td>0.854</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NN Propagation</th>
+                    <td>0.620</td>
+                    <td>0.779</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LaMa</th>
+                    <td>0.623</td>
+                    <td>0.672</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PConv-UNet</th>
+                    <td>0.758</td>
+                    <td>0.870 <span class="tag">tied best</span></td>
+                  </tr>
+                  <tr class="best">
+                    <th scope="row">U-Net</th>
+                    <td>0.763 <span class="tag">best</span></td>
+                    <td>0.870 <span class="tag">tied best</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap" role="region" aria-labelledby="table-sets" tabindex="0">
+              <table>
+                <caption id="table-sets">
+                  Set of four completions: masked energy score
+                  <span>Source-geometry track. Lower is better. For a single deterministic map the score equals 1 minus IoU.</span>
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">In-distribution</th>
+                    <th scope="col">Held-out source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">U-Net, one map</th>
+                    <td>0.237</td>
+                    <td>0.130</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LaMa-Ensemble</th>
+                    <td>0.195</td>
+                    <td>0.149</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Diffusion</th>
+                    <td>0.174</td>
+                    <td>0.097</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Flow Matching</th>
+                    <td>0.173</td>
+                    <td>0.101</td>
+                  </tr>
+                  <tr class="best">
+                    <th scope="row">FM+XAttn</th>
+                    <td>0.161 <span class="tag">best</span></td>
+                    <td>0.095 <span class="tag">best</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <ul class="facts-row">
+            <li>
+              <strong>The pattern holds on real images</strong>
+              On 1,000 real frames, without fine-tuning, U-Net again gives the
+              best single map (IoU 0.564). Every generator scores better as a
+              set: MES 0.293 to 0.308 against 0.436. Diffusion leads there.
+            </li>
+            <li>
+              <strong>Guessing floor is not safe</strong>
+              In the same offline comparison, a planner that treats every
+              unseen cell as floor finds a path for every task, but only
+              62.68% of those paths stay on ground-truth floor.
+            </li>
+            <li>
+              <strong>Samples cost time</strong>
+              On one A100 GPU a deterministic completion takes 63 to 81 ms.
+              Drawing four generative samples takes 1.7 to 6.7 seconds.
+            </li>
+          </ul>
+
+          <div class="caveats">
+            <h3>Reading these numbers</h3>
+            <ul>
+              <li>Single-model results come from one training seed. The standard deviations reported in the paper describe variation across sources or observations, not across training runs.</li>
+              <li>The paper also reports the best of four samples chosen with the ground truth. That measures candidate quality and is not a selection rule usable at test time, so it is not shown here.</li>
+              <li>The planning comparison is offline: routes are planned on predicted maps and checked against ground-truth floor. Closed-loop navigation, where a robot acts on its samples, is left as the next step.</li>
+              <li>Collapsing samples into one map changes both which cells are admitted and what they cost, so that comparison does not isolate the effect of sampling.</li>
+              <li>In-distribution and held-out columns use different averaging: means over sources against means over observations.</li>
+              <li>The benchmark covers binary floor support only, with a simplified pinhole camera. It does not model stairs, slopes or other graded traversability.</li>
+              <li>The sources emphasise North American and European interiors, which may limit how far the results generalise.</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section class="finding-section" id="findings">
-        <div class="section-inner">
-          <header class="finding-intro">
-            <h2>What the benchmark reveals</h2>
-            <p>
-              Eleven methods—from training-free rules and deterministic
-              networks to diffusion and flow matching—receive the same evidence
-              and are scored under one uncertainty-aware protocol.
-            </p>
-          </header>
-          <div class="finding-grid">
-            <article class="finding">
-              <strong>Best-of-4</strong>
-              <p>
-                Every stochastic generator surpasses every deterministic
-                predictor when allowed to cover four plausible hypotheses.
-              </p>
-            </article>
-            <article class="finding">
-              <strong>Best MES</strong>
-              <p>
-                Flow Matching with Cross-Attention leads the multi-sample
-                energy score on both in-distribution and held-out OOD scenes.
-              </p>
-            </article>
-            <article class="finding">
-              <strong>~600&times;</strong>
-              <p>
-                Its boundary variance is about 600 times its interior variance,
-                concentrating uncertainty where room geometry is unresolved.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="download">
-        <div class="section-inner two-col">
+      <section class="tint" id="download">
+        <div class="wrap split">
           <div>
+            <p class="kicker">Download</p>
             <h2>Use FlatLands</h2>
-            <p class="section-copy">
+            <p class="prose">
               Download the validated release from
-              <a href="https://huggingface.co/datasets/Rudra1ssb/FlatLands">Hugging Face</a>
-              and find evaluation code and baseline implementations on
-              <a href="https://github.com/1ssb/Flat_Lands">GitHub</a>.
+              <a href="https://huggingface.co/datasets/Rudra1ssb/FlatLands">Hugging Face</a>.
+              The archive <code>FlatLands_final_dataset.zip</code> is about
+              2.05&nbsp;GB. The viewer on the Hub shows a 16-example preview,
+              and the full dataset is in the archive.
             </p>
-            <div class="download">
-              <pre><code>hf download Rudra1ssb/FlatLands FlatLands_final_dataset.zip --repo-type dataset
+            <div class="code">
+              <div class="code-bar">
+                <span id="download-label">Hugging Face CLI</span>
+                <button class="copy-button" type="button" data-copy="download-code" data-copy-label="Copy command">Copy command</button>
+              </div>
+              <pre tabindex="0" aria-labelledby="download-label"><code id="download-code">hf download Rudra1ssb/FlatLands FlatLands_final_dataset.zip --repo-type dataset
 unzip FlatLands_final_dataset.zip -d FlatLands</code></pre>
             </div>
-          </div>
-          <div class="note">
-            <h3>Data use</h3>
-            <p>
-              FlatLands is a derived research dataset. The original captures
-              and reconstructions remain governed by their source terms. Review
-              <a href="LICENSES.md">LICENSES.md</a> before use.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="citation-section" id="citation">
-        <div class="section-inner citation-layout">
-          <div>
-            <h2>Cite FlatLands</h2>
-            <p class="section-copy">
-              If the dataset, benchmark, or models help your work, please cite
-              the arXiv preprint.
+            <p class="copy-status" role="status" aria-live="polite" data-copy-status-for="download-code"></p>
+            <p class="actions after-code">
+              <a class="button huggingface" href="https://huggingface.co/datasets/Rudra1ssb/FlatLands">
+                <img src="docs/assets/readme/brands/huggingface.svg" alt="" width="24" height="24">
+                <span>Open the dataset on Hugging Face</span>
+              </a>
             </p>
           </div>
           <div>
-            <div class="citation-card">
-              <div class="citation-toolbar">
-                <span>BibTeX</span>
-                <button class="copy-button" type="button" data-copy-bibtex>Copy BibTeX</button>
-              </div>
-              <pre><code id="bibtex-code">@article{bhattacharjee2026flatlands,
-  title     = {{FlatLands}: Generative Floormap Completion From a Single Egocentric View},
-  author    = {Bhattacharjee, Subhransu S. and Campbell, Dylan and Shome, Rahul},
-  journal   = {arXiv preprint arXiv:2603.16016},
-  year      = {2026},
-  eprint    = {2603.16016},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  doi       = {10.48550/arXiv.2603.16016},
-  url       = {https://arxiv.org/abs/2603.16016}
-}</code></pre>
+            <div class="note">
+              <h3>Data use</h3>
+              <p>
+                FlatLands is a derived research dataset. The original captures
+                and reconstructions remain governed by their source terms. Review
+                <a href="LICENSES.md">LICENSES.md</a> before use.
+              </p>
             </div>
-            <p class="citation-note" role="status" aria-live="polite" data-copy-status></p>
+            <div class="note">
+              <h3>Planned releases</h3>
+              <p>
+                Model weights, construction code and additional benchmark
+                tooling are planned for release in the
+                <a href="https://github.com/1ssb/Flat_Lands">GitHub repository</a>,
+                alongside a public leaderboard. They are not available yet.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="rights" id="copyright">
-        <div class="section-inner rights-grid">
+      <section id="citation">
+        <div class="wrap split">
           <div>
-            <h2>Copyright &amp; data rights</h2>
-            <p class="section-copy">
-              FlatLands release materials are copyright (c) 2026 Subhransu S.
-              Bhattacharjee, Dylan Campbell, and Rahul Shome.
+            <p class="kicker">Citation</p>
+            <h2>Cite FlatLands</h2>
+            <p class="prose">
+              If the dataset, benchmark, or models help your work, please cite
+              the paper.
             </p>
+            <div class="note spaced">
+              <h3>Accepted to ICLR 2027</h3>
+              <p>
+                The entry cites the ICLR 2027 paper through its
+                <a href="https://openreview.net/forum?id=pD4CdKsQoc">OpenReview page</a>.
+                The paper is also on
+                <a href="https://arxiv.org/abs/2603.16016">arXiv</a>.
+              </p>
+            </div>
           </div>
-          <div class="rights-copy">
-            <p>
-              The derived BEV maps, masks, metadata, statistics, provenance
-              records, and release text are provided under the FlatLands release
-              notice. Underlying RGB-D captures, meshes, point clouds, panoramas,
-              and source archives retain their original terms.
-            </p>
-            <p>
-              Paper figures are reproduced under the paper's
-              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 license</a>.
-              Source names, institution names, trademarks, and logos belong to
-              their respective owners and identify provenance only.
-            </p>
-            <p>
-              See <a href="COPYRIGHT.md">COPYRIGHT.md</a>,
-              <a href="LICENSE">LICENSE</a>, and
-              <a href="LICENSES.md">LICENSES.md</a>.
-            </p>
+          <div>
+            <div class="code">
+              <div class="code-bar">
+                <span id="bibtex-label">BibTeX</span>
+                <button class="copy-button" type="button" data-copy-bibtex data-copy="bibtex-code" data-copy-label="Copy BibTeX">Copy BibTeX</button>
+              </div>
+              <pre class="wrap-lines" tabindex="0" aria-labelledby="bibtex-label"><code id="bibtex-code"><span class="bib-line">@inproceedings{bhattacharjee2027flatlands,
+</span><span class="bib-line field">  title     = {{FlatLands}: Indoor floormap completion from a single egocentric view},
+</span><span class="bib-line field">  author    = {Bhattacharjee, Subhransu S. and Campbell, Dylan and Shome, Rahul},
+</span><span class="bib-line field">  booktitle = {The Fifteenth International Conference on Learning Representations},
+</span><span class="bib-line field">  year      = {2027},
+</span><span class="bib-line field">  url       = {https://openreview.net/forum?id=pD4CdKsQoc}
+</span><span class="bib-line">}</span></code></pre>
+            </div>
+            <p class="copy-status" role="status" aria-live="polite" data-copy-status data-copy-status-for="bibtex-code"></p>
           </div>
+        </div>
+      </section>
+
+      <section class="tint rights" id="copyright">
+        <div class="wrap">
+          <p class="kicker">Rights</p>
+          <h2>Copyright &amp; data rights</h2>
+          <p>
+            FlatLands release materials are copyright (c) 2026 Subhransu S.
+            Bhattacharjee, Dylan Campbell, and Rahul Shome.
+          </p>
+          <p>
+            The derived BEV maps, masks, metadata, statistics, provenance
+            records, and release text are provided under the FlatLands release
+            notice. Underlying RGB-D captures, meshes, point clouds, panoramas,
+            and source archives retain their original terms.
+          </p>
+          <p>
+            Paper figures are reproduced under the paper's
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 license</a>.
+            Source names, institution names, trademarks, and logos belong to
+            their respective owners and identify provenance only.
+          </p>
+          <p>
+            See <a href="COPYRIGHT.md">COPYRIGHT.md</a>,
+            <a href="LICENSE">LICENSE</a>, and
+            <a href="LICENSES.md">LICENSES.md</a>.
+          </p>
         </div>
       </section>
     </main>
 
     <footer>
-      <div class="section-inner">
+      <div class="wrap">
         <p>Copyright (c) 2026 Subhransu S. Bhattacharjee, Dylan Campbell, and Rahul Shome.</p>
-        <p>FlatLands: Generative Floormap Completion From a Single Egocentric View.</p>
+        <p>FlatLands: Indoor floormap completion from a single egocentric view.</p>
       </div>
     </footer>
+
     <script>
       (() => {
-        const button = document.querySelector("[data-copy-bibtex]");
-        const code = document.getElementById("bibtex-code");
-        const status = document.querySelector("[data-copy-status]");
-
-        if (!button || !code || !status) return;
-
-        button.addEventListener("click", async () => {
-          const bibtex = code.textContent.trim();
-
-          try {
-            if (navigator.clipboard && window.isSecureContext) {
-              await navigator.clipboard.writeText(bibtex);
-            } else {
-              const field = document.createElement("textarea");
-              field.value = bibtex;
-              field.setAttribute("readonly", "");
-              field.style.position = "fixed";
-              field.style.opacity = "0";
-              document.body.appendChild(field);
-              field.select();
-              const copied = document.execCommand("copy");
-              field.remove();
-              if (!copied) throw new Error("Copy failed");
-            }
-
-            button.textContent = "Copied";
-            status.textContent = "BibTeX copied to clipboard.";
-            window.setTimeout(() => {
-              button.textContent = "Copy BibTeX";
-              status.textContent = "";
-            }, 2400);
-          } catch (error) {
-            status.textContent = "Copy was blocked. Select the BibTeX and copy it manually.";
+        const copyText = async (text) => {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
           }
+          const field = document.createElement("textarea");
+          field.value = text;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Copy failed");
+        };
+
+        document.querySelectorAll("[data-copy]").forEach((button) => {
+          const id = button.getAttribute("data-copy");
+          const code = document.getElementById(id);
+          const status = document.querySelector(`[data-copy-status-for="${id}"]`);
+          const label = button.getAttribute("data-copy-label") || button.textContent;
+          if (!code || !status) return;
+          button.addEventListener("click", async () => {
+            try {
+              await copyText(code.textContent.trim());
+              button.textContent = "Copied";
+              status.textContent = "Copied to clipboard.";
+              window.setTimeout(() => {
+                button.textContent = label;
+                status.textContent = "";
+              }, 2400);
+            } catch (error) {
+              status.textContent = "Copy was blocked. Select the text and copy it manually.";
+            }
+          });
         });
       })();
     </script>

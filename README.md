@@ -1,6 +1,6 @@
 # FlatLands
 
-**Generative Floormap Completion From a Single Egocentric View**
+**Indoor floormap completion from a single egocentric view**
 
 [Subhransu S. Bhattacharjee](https://1ssb.github.io/)\* &middot;
 [Dylan Campbell](https://sites.google.com/view/djcampbell) &middot;
@@ -186,16 +186,12 @@ underlying source dataset assets remain governed by their original terms. See [`
 ## Citation
 
 ```bibtex
-@article{bhattacharjee2026flatlands,
-  title     = {{FlatLands}: Generative Floormap Completion From a Single Egocentric View},
+@inproceedings{bhattacharjee2027flatlands,
+  title     = {{FlatLands}: Indoor floormap completion from a single egocentric view},
   author    = {Bhattacharjee, Subhransu S. and Campbell, Dylan and Shome, Rahul},
-  journal   = {arXiv preprint arXiv:2603.16016},
-  year      = {2026},
-  eprint    = {2603.16016},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  doi       = {10.48550/arXiv.2603.16016},
-  url       = {https://arxiv.org/abs/2603.16016}
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=pD4CdKsQoc}
 }
 ```
 
