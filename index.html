@@ -14,7 +14,7 @@
     <title>FlatLands: Indoor floormap completion from a single egocentric view</title>
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
         --bg: #faf9f5;
         --surface: #ffffff;
         --sunken: #f1f0ea;
@@ -33,20 +33,6 @@
         --measure: 68ch;
         --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0e1217;
-          --surface: #161b22;
-          --sunken: #1b212a;
-          --ink: #e9edf2;
-          --muted: #a5afbc;
-          --line: #2b343f;
-          --accent: #74c8df;
-          --warm: #f2a877;
-          --focus: #ffb37d;
-        }
       }
 
       *,
@@ -1095,14 +1081,6 @@
         margin-top: 0.3rem;
       }
 
-      /* ---------- Dark scheme adjustments ---------- */
-      @media (prefers-color-scheme: dark) {
-        tr.best td,
-        tr.best th {
-          background: rgba(116, 200, 223, 0.13);
-        }
-      }
-
       /* ---------- Responsive ---------- */
       @media (max-width: 62rem) {
         .cards,
@@ -1222,23 +1200,17 @@
       }
 
       /* FlatLands editorial redesign */
-      :root, :root[data-theme="day"] {
+      :root {
         color-scheme: light; --bg:#f6f3eb; --surface:#fffefa; --sunken:#ece9df;
         --ink:#172820; --muted:#536159; --line:#d3d8cd; --accent:#17654e;
         --warm:#a14a25; --focus:#a74319; --radius:12px;
-      }
-      :root[data-theme="night"] {
-        color-scheme: dark; --bg:#111b18; --surface:#1b2923; --sunken:#202f28;
-        --ink:#eef3e9; --muted:#b5c3b7; --line:#3a4c40; --accent:#9bd9b0;
-        --warm:#f1af87; --focus:#f6bd83;
       }
       body {font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6}
       .wrap {width:min(100% - 3rem, 76rem)}
       .topbar {background:var(--bg)}
       .topbar .wrap {min-height:4rem}
       .brand {letter-spacing:-.04em; font-size:1.2rem}
-      .theme-button,.motion-button {font:inherit; cursor:pointer; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); padding:.48rem .8rem; white-space:nowrap; font-size:.84rem; font-weight:700}
-      .theme-button {flex:none}
+      .motion-button {font:inherit; cursor:pointer; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); padding:.48rem .8rem; white-space:nowrap; font-size:.84rem; font-weight:700}
       .hero {background:#13241e; color:#f5f5e9; overflow:hidden}
       .hero .wrap {padding-block:clamp(3rem, 6vw, 6rem) 2rem}
       .hero h1 {font-family:Georgia, serif; font-weight:400; letter-spacing:-.065em; font-size:clamp(5rem, 12vw, 10rem)}
@@ -1299,7 +1271,6 @@
         .wrap {width:min(100% - 2rem,76rem)}
         .topbar nav {min-width:0}
         .topbar nav li:nth-child(4), .topbar nav li:nth-child(5) {display:none}
-        .theme-button span {display:none}
         .hero .wrap {padding-top:3rem}
         .hero h1 {font-size:clamp(4.2rem, 17vw, 6rem)}
         .hero-reel {height:300px}
@@ -1316,7 +1287,7 @@
         [data-motion="running"] .hero-reel-track {animation:reel-scroll 82s linear infinite; transform:none}
         [data-motion="running"] .hero-reel-row.reverse .hero-reel-track {animation-direction:reverse; animation-duration:86s}
       }
-      @media print {.hero-reel,.reel-caption,.theme-button {display:none} .planning-feature {color:#000; background:#fff} }
+      @media print {.hero-reel,.reel-caption {display:none} .planning-feature {color:#000; background:#fff} }
 
 .planning-explainer {margin:2rem 0; padding:clamp(1.25rem,3vw,2.5rem); border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 .planning-explainer h3 {margin-bottom:.5rem}.planning-explainer p {max-width:80ch;color:var(--muted)}
@@ -1358,7 +1329,6 @@
             <li><a href="#citation">Cite</a></li>
           </ul>
         </nav>
-        <button type="button" class="theme-button" data-theme-toggle aria-label="Switch to night theme">☾ <span>Night</span></button>
       </div>
     </div>
 
@@ -1377,7 +1347,7 @@
           <li><a href="https://rahulsho.me/" target="_blank" rel="noreferrer">Rahul Shome</a></li>
         </ul>
         <p class="affiliation">
-          School of Computing, The Australian National University &middot;
+          School of Computing, The Australian National University<br>
           <sup>*</sup>Corresponding author:
           <a href="mailto:Subhransu.Bhattacharjee@anu.edu.au">Subhransu.Bhattacharjee@anu.edu.au</a>
         </p>
@@ -2170,23 +2140,7 @@ unzip FlatLands_final_dataset.zip -d FlatLands</code></pre>
     <script>
       (() => {
         const root = document.documentElement;
-        const themeButton = document.querySelector("[data-theme-toggle]");
         const motionButton = document.querySelector("[data-motion-toggle]");
-        const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)");
-        let savedTheme = null;
-        try { savedTheme = localStorage.getItem("flatlands-theme"); } catch (_) {}
-        const setTheme = (theme) => {
-          root.dataset.theme = theme;
-          const night = theme === "night";
-          themeButton.setAttribute("aria-label", night ? "Switch to day theme" : "Switch to night theme");
-          themeButton.innerHTML = night ? "☀ <span>Day</span>" : "☾ <span>Night</span>";
-        };
-        setTheme(savedTheme === "night" || savedTheme === "day" ? savedTheme : preferredTheme.matches ? "night" : "day");
-        themeButton.addEventListener("click", () => {
-          const next = root.dataset.theme === "night" ? "day" : "night";
-          setTheme(next);
-          try { localStorage.setItem("flatlands-theme", next); } catch (_) {}
-        });
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const setMotion = (paused) => {
           root.dataset.motion = paused ? "paused" : "running";
